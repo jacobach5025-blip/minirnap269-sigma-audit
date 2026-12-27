@@ -1,0 +1,110 @@
+{
+ "chain_A": [
+  {
+   "hit_index": 0,
+   "template_file": "fold_minirnap269_sigma_template_hit_0_chains_a.cif",
+   "pdb_id": "6wvj",
+   "description": "DNA-directed RNA polymerase subunit beta",
+   "method": "ELECTRON MICROSCOPY",
+   "n_aligned": 147,
+   "query_start": 86,
+   "query_end": 233,
+   "template_start": 409,
+   "template_end": 569,
+   "query_coverage_fraction_of_chain": 0.147
+  },
+  {
+   "hit_index": 1,
+   "template_file": "fold_minirnap269_sigma_template_hit_1_chains_a.cif",
+   "pdb_id": "6wvj",
+   "description": "DNA-directed RNA polymerase subunit beta",
+   "method": "ELECTRON MICROSCOPY",
+   "n_aligned": 246,
+   "query_start": 278,
+   "query_end": 523,
+   "template_start": 893,
+   "template_end": 1156,
+   "query_coverage_fraction_of_chain": 0.246
+  },
+  {
+   "hit_index": 2,
+   "template_file": "fold_minirnap269_sigma_template_hit_2_chains_a.cif",
+   "pdb_id": "7mkn",
+   "description": "DNA-directed RNA polymerase subunit beta",
+   "method": "ELECTRON MICROSCOPY",
+   "n_aligned": 144,
+   "query_start": 84,
+   "query_end": 229,
+   "template_start": 449,
+   "template_end": 605,
+   "query_coverage_fraction_of_chain": 0.144
+  },
+  {
+   "hit_index": 3,
+   "template_file": "fold_minirnap269_sigma_template_hit_3_chains_a.cif",
+   "pdb_id": "7mkn",
+   "description": "DNA-directed RNA polymerase subunit beta",
+   "method": "ELECTRON MICROSCOPY",
+   "n_aligned": 111,
+   "query_start": 282,
+   "query_end": 392,
+   "template_start": 1036,
+   "template_end": 1146,
+   "query_coverage_fraction_of_chain": 0.111
+  }
+ ],
+ "chain_B": [
+  {
+   "hit_index": 0,
+   "template_file": "fold_minirnap269_sigma_template_hit_0_chains_b.cif",
+   "pdb_id": "6in7",
+   "description": "RNA polymerase sigma-H factor",
+   "method": "X-RAY DIFFRACTION",
+   "n_aligned": 189,
+   "query_start": 2,
+   "query_end": 196,
+   "template_start": 4,
+   "template_end": 192,
+   "query_coverage_fraction_of_chain": 0.95
+  },
+  {
+   "hit_index": 1,
+   "template_file": "fold_minirnap269_sigma_template_hit_1_chains_b.cif",
+   "pdb_id": "1or7",
+   "description": "RNA polymerase sigma-E factor",
+   "method": "X-RAY DIFFRACTION",
+   "n_aligned": 185,
+   "query_start": 3,
+   "query_end": 194,
+   "template_start": 8,
+   "template_end": 192,
+   "query_coverage_fraction_of_chain": 0.93
+  },
+  {
+   "hit_index": 2,
+   "template_file": "fold_minirnap269_sigma_template_hit_2_chains_b.cif",
+   "pdb_id": "5wuq",
+   "description": "ECF RNA polymerase sigma factor SigW",
+   "method": "X-RAY DIFFRACTION",
+   "n_aligned": 178,
+   "query_start": 9,
+   "query_end": 192,
+   "template_start": 9,
+   "template_end": 186,
+   "query_coverage_fraction_of_chain": 0.894
+  },
+  {
+   "hit_index": 3,
+   "template_file": "fold_minirnap269_sigma_template_hit_3_chains_b.cif",
+   "pdb_id": "6jcy",
+   "description": "ECF RNA polymerase sigma factor SigH,ECF RNA polymerase sigma factor SigE,ECF RNA polymerase sigma factor SigH",
+   "method": "X-RAY DIFFRACTION",
+   "n_aligned": 155,
+   "query_start": 29,
+   "query_end": 196,
+   "template_start": 40,
+   "template_end": 194,
+   "query_coverage_fraction_of_chain": 0.779
+  }
+ ]
+}

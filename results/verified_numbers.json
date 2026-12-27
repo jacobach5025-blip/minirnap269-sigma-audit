@@ -1,0 +1,96 @@
+{
+ "job_request_check": {
+  "seed_match": true,
+  "name_match": true,
+  "sequences_match": true,
+  "chain_lengths": [
+   1001,
+   199
+  ],
+  "total_residues": 1200,
+  "input_file": "inputs/af3_miniRNAP_269_ECFsigma_complex.json"
+ },
+ "headline": {
+  "iptm_range": [
+   0.74,
+   0.75
+  ],
+  "ptm_range": [
+   0.84,
+   0.85
+  ],
+  "has_clash_all_zero": true,
+  "pae_min_cross_B_to_A_range": [
+   2.2,
+   2.3
+  ],
+  "pae_min_cross_A_to_B_range": [
+   2.5,
+   2.7
+  ],
+  "plddt_A_ca_mean_range": [
+   91.57,
+   91.84
+  ],
+  "plddt_B_ca_mean_range": [
+   65.17,
+   66.7
+  ],
+  "chain_ptm_B_range": [
+   0.47,
+   0.48
+  ],
+  "n_contact_A_range": [
+   64,
+   89
+  ],
+  "n_contact_B_range": [
+   49,
+   66
+  ],
+  "min_backbone_range": [
+   2.48,
+   3.12
+  ],
+  "pae_min_B_to_A_locations": [
+   "B49-A578"
+  ],
+  "pae_min_A_to_B_locations": [
+   "A110-B40",
+   "A562-B50"
+  ],
+  "cat_seq_all_NADFDGD": true,
+  "cat_sasa_range": [
+   617.4,
+   631.0
+  ],
+  "cat_sasa_unbound_AFDB": 637.9,
+  "cat_D716_to_sigma_range": [
+   2.76,
+   5.6
+  ],
+  "cat_R677_to_sigma_range": [
+   2.46,
+   5.61
+  ],
+  "core_interface_A_count": 53,
+  "core_interface_B_count": 38,
+  "template_chain_A_pdbs": [
+   "6wvj",
+   "6wvj",
+   "7mkn",
+   "7mkn"
+  ],
+  "template_chain_B_pdbs": [
+   "6in7",
+   "1or7",
+   "5wuq",
+   "6jcy"
+  ]
+ },
+ "sha256": {
+  "af3_5model_table.csv": "6f10ccf3b1a77c0905222bf24b285465c1a58da3b8df63a21d3b52574dd7a682",
+  "af3_5model_table.json": "2c3536c4e411e062447fce8af2970479afab89e6ee98f8ee581f29acea85f571",
+  "af3_summary.json": "57bc593b41e0cac60c5df3c59134459a3255db9badfb35b9506d00d1d9318e3d"
+ }
+}

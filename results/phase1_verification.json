@@ -1,0 +1,796 @@
+{
+ "carrier_scaffold_MFKF01000180": {
+  "scaffold": "MFKF01000180.1",
+  "scaffold_len_bp": 11035,
+  "bio_project": "PRJNA288027",
+  "genes": [
+   {
+    "locus_tag": "A3F84_11310",
+    "protein_id": "OGG51543.1",
+    "start": 98,
+    "end": 3034,
+    "strand": "+",
+    "n_nt": 2937,
+    "aa_len": 978,
+    "translation_matches_input": null
+   },
+   {
+    "locus_tag": "A3F84_11315",
+    "protein_id": "OGG51548.1",
+    "start": 3171,
+    "end": 4928,
+    "strand": "+",
+    "n_nt": 1758,
+    "aa_len": 585,
+    "translation_matches_input": null
+   },
+   {
+    "locus_tag": "A3F84_11320",
+    "protein_id": "OGG51544.1",
+    "start": 4935,
+    "end": 5816,
+    "strand": "-",
+    "n_nt": 882,
+    "aa_len": 293,
+    "translation_matches_input": null
+   },
+   {
+    "locus_tag": "A3F84_11325",
+    "protein_id": "OGG51545.1",
+    "start": 6035,
+    "end": 7123,
+    "strand": "+",
+    "n_nt": 1089,
+    "aa_len": 362,
+    "translation_matches_input": null
+   },
+   {
+    "locus_tag": "A3F84_11330",
+    "protein_id": "OGG51546.1",
+    "start": 7232,
+    "end": 10237,
+    "strand": "-",
+    "n_nt": 3006,
+    "aa_len": 1001,
+    "translation_matches_input": true
+   },
+   {
+    "locus_tag": "A3F84_11335",
+    "protein_id": "OGG51547.1",
+    "start": 10239,
+    "end": 10838,
+    "strand": "-",
+    "n_nt": 600,
+    "aa_len": 199,
+    "translation_matches_input": true
+   }
+  ],
+  "homolog": {
+   "locus_tag": "A3F84_11330",
+   "protein_id": "OGG51546.1",
+   "start": 7232,
+   "end": 10237,
+   "strand": "-",
+   "n_nt": 3006,
+   "aa_len": 1001,
+   "translation_matches_input": true
+  },
+  "sigma": {
+   "locus_tag": "A3F84_11335",
+   "protein_id": "OGG51547.1",
+   "start": 10239,
+   "end": 10838,
+   "strand": "-",
+   "n_nt": 600,
+   "aa_len": 199,
+   "translation_matches_input": true
+  },
+  "same_strand": true,
+  "sigma_is_immediately_upstream": true,
+  "gap_nt": 1,
+  "sigma_start_codon": "ATG",
+  "sigma_stop_codon": "TAA",
+  "motif": "GAACCTTTGTCTCTCCGCCGGTGTC",
+  "motif_pos_rel_sigma_start": 45,
+  "motif_spacer_nt": 16,
+  "checks": {
+   "homolog_1001aa_matches_input_fasta": true,
+   "sigma_199aa_matches_input_fasta": true,
+   "same_strand_minus": true,
+   "gap_1nt": true,
+   "motif_GAAC_N16_GTGTC": true,
+   "motif_at_minus45": true,
+   "input_has_OGG51547_sigma": true
+  }
+ },
+ "uniprot_A0A1F6CQV8": {
+  "entryType": "Inactive",
+  "primaryAccession": "A0A1F6CQV8",
+  "inactiveReason": {
+   "inactiveReasonType": "DELETED",
+   "deletedReason": "Not part of a reference proteome"
+  },
+  "uniParcId": "UPI0008C55A8F"
+ },
+ "four_genomes": {
+  "GCF_003574315.2_Capsulimonas_corticalis": {
+   "contig": "NZ_AP025739.1",
+   "n_cds_total": 6600,
+   "neighborhood": [
+    {
+     "offset": -2,
+     "locus_tag": "D5261_RS02280",
+     "start": 503464,
+     "end": 505494,
+     "strand": "-",
+     "length_aa": 676,
+     "product": "DUF6785 family protein"
+    },
+    {
+     "offset": -1,
+     "locus_tag": "D5261_RS02285",
+     "start": 505774,
+     "end": 508245,
+     "strand": "+",
+     "length_aa": 823,
+     "product": "protease pro-enzyme activation domain-containing protein"
+    },
+    {
+     "offset": 0,
+     "locus_tag": "D5261_RS02290",
+     "start": 508327,
+     "end": 511494,
+     "strand": "-",
+     "length_aa": 1055,
+     "product": "hypothetical protein"
+    },
+    {
+     "offset": 1,
+     "locus_tag": "D5261_RS02295",
+     "start": 511491,
+     "end": 512087,
+     "strand": "-",
+     "length_aa": 198,
+     "product": "RNA polymerase sigma factor"
+    },
+    {
+     "offset": 2,
+     "locus_tag": "D5261_RS02300",
+     "start": 512273,
+     "end": 514450,
+     "strand": "-",
+     "length_aa": 725,
+     "product": "putative bifunctional diguanylate cyclase/phosphodiesterase"
+    }
+   ],
+   "homolog": {
+    "locus_tag": "D5261_RS02290",
+    "protein_id": "WP_165864517.1",
+    "length": 1055,
+    "start": 508327,
+    "end": 511494,
+    "strand": "-",
+    "kmer5_containment": 0.046
+   },
+   "sigma": {
+    "locus_tag": "D5261_RS02295",
+    "start": 511491,
+    "end": 512087,
+    "strand": "-",
+    "product": "RNA polymerase sigma factor",
+    "length_aa": 198
+   },
+   "sigma_offset_in_transcription_direction": 1,
+   "same_strand": true,
+   "gap_nt": -4,
+   "motif": "GAACCCGCACTCGTCCGCCGGTGTC",
+   "motif_pos_rel_sigma_start": 47,
+   "ordinary_rnap_subunits": {
+    "beta": true,
+    "beta_prime": true,
+    "alpha": true,
+    "omega": true
+   },
+   "mobility_window_bp": 20000,
+   "n_cds_in_window": 29,
+   "mobility_genes": [],
+   "n_ecf_sigma": 41
+  },
+  "GCA_021371935.1": {
+   "contig": "JAJFVF010000005.1",
+   "n_cds_total": 3120,
+   "neighborhood": [
+    {
+     "offset": -2,
+     "locus_tag": "LLG46_04140",
+     "start": 36267,
+     "end": 37049,
+     "strand": "-",
+     "length_aa": 260,
+     "product": "hypothetical protein"
+    },
+    {
+     "offset": -1,
+     "locus_tag": "LLG46_04145",
+     "start": 37145,
+     "end": 37741,
+     "strand": "+",
+     "length_aa": 198,
+     "product": "RNA polymerase sigma factor"
+    },
+    {
+     "offset": 0,
+     "locus_tag": "LLG46_04150",
+     "start": 37741,
+     "end": 40764,
+     "strand": "+",
+     "length_aa": 1007,
+     "product": "hypothetical protein"
+    },
+    {
+     "offset": 1,
+     "locus_tag": "LLG46_04155",
+     "start": 40949,
+     "end": 41572,
+     "strand": "+",
+     "length_aa": 207,
+     "product": "hypothetical protein"
+    },
+    {
+     "offset": 2,
+     "locus_tag": "LLG46_04160",
+     "start": 41602,
+     "end": 42027,
+     "strand": "+",
+     "length_aa": 141,
+     "product": "division/cell wall cluster transcriptional repressor MraZ"
+    }
+   ],
+   "homolog": {
+    "locus_tag": "LLG46_04150",
+    "protein_id": "MCE5322492.1",
+    "length": 1007,
+    "start": 37741,
+    "end": 40764,
+    "strand": "+",
+    "kmer5_containment": 0.051
+   },
+   "sigma": {
+    "locus_tag": "LLG46_04145",
+    "start": 37145,
+    "end": 37741,
+    "strand": "+",
+    "product": "RNA polymerase sigma factor",
+    "length_aa": 198
+   },
+   "sigma_offset_in_transcription_direction": 1,
+   "same_strand": true,
+   "gap_nt": -1,
+   "motif": "GAACCTTTGCCTGGTGTGCGGTGTC",
+   "motif_pos_rel_sigma_start": 47,
+   "ordinary_rnap_subunits": {
+    "beta": true,
+    "beta_prime": true,
+    "alpha": true,
+    "omega": true
+   },
+   "mobility_window_bp": 20000,
+   "n_cds_in_window": 38,
+   "mobility_genes": [],
+   "n_ecf_sigma": 25
+  },
+  "GCA_039679645.1": {
+   "contig": "JBDKUO010000001.1",
+   "n_cds_total": 3003,
+   "neighborhood": [
+    {
+     "offset": -2,
+     "locus_tag": "ABFD83_00070",
+     "start": 13109,
+     "end": 13555,
+     "strand": "-",
+     "length_aa": 148,
+     "product": "division/cell wall cluster transcriptional repressor MraZ"
+    },
+    {
+     "offset": -1,
+     "locus_tag": "ABFD83_00075",
+     "start": 13580,
+     "end": 14203,
+     "strand": "-",
+     "length_aa": 207,
+     "product": "hypothetical protein"
+    },
+    {
+     "offset": 0,
+     "locus_tag": "ABFD83_00080",
+     "start": 14380,
+     "end": 17394,
+     "strand": "-",
+     "length_aa": 1004,
+     "product": "hypothetical protein"
+    },
+    {
+     "offset": 1,
+     "locus_tag": "ABFD83_00085",
+     "start": 17394,
+     "end": 17990,
+     "strand": "-",
+     "length_aa": 198,
+     "product": "RNA polymerase sigma factor"
+    },
+    {
+     "offset": 2,
+     "locus_tag": "ABFD83_00090",
+     "start": 18088,
+     "end": 18867,
+     "strand": "+",
+     "length_aa": 259,
+     "product": "hypothetical protein"
+    }
+   ],
+   "homolog": {
+    "locus_tag": "ABFD83_00080",
+    "protein_id": "MEN6355459.1",
+    "length": 1004,
+    "start": 14380,
+    "end": 17394,
+    "strand": "-",
+    "kmer5_containment": 0.046
+   },
+   "sigma": {
+    "locus_tag": "ABFD83_00085",
+    "start": 17394,
+    "end": 17990,
+    "strand": "-",
+    "product": "RNA polymerase sigma factor",
+    "length_aa": 198
+   },
+   "sigma_offset_in_transcription_direction": 1,
+   "same_strand": true,
+   "gap_nt": -1,
+   "motif": "GAACCTTTATCAAGTGCGCGGTGTC",
+   "motif_pos_rel_sigma_start": 47,
+   "ordinary_rnap_subunits": {
+    "beta": true,
+    "beta_prime": true,
+    "alpha": true,
+    "omega": true
+   },
+   "mobility_window_bp": 20000,
+   "n_cds_in_window": 32,
+   "mobility_genes": [],
+   "n_ecf_sigma": 26
+  },
+  "GCA_057547955.1": {
+   "contig": "BAAJPD010000002.1",
+   "n_cds_total": 8138,
+   "neighborhood": [
+    {
+     "offset": -2,
+     "locus_tag": "Z4ZAO_50870",
+     "start": 3989786,
+     "end": 3990574,
+     "strand": "-",
+     "length_aa": 262,
+     "product": "hypothetical protein"
+    },
+    {
+     "offset": -1,
+     "locus_tag": "Z4ZAO_50880",
+     "start": 3991074,
+     "end": 3991730,
+     "strand": "+",
+     "length_aa": 218,
+     "product": "hypothetical protein"
+    },
+    {
+     "offset": 0,
+     "locus_tag": "Z4ZAO_50890",
+     "start": 3991749,
+     "end": 3994817,
+     "strand": "-",
+     "length_aa": 1022,
+     "product": "hypothetical protein"
+    },
+    {
+     "offset": 1,
+     "locus_tag": "Z4ZAO_50900",
+     "start": 3994814,
+     "end": 3995416,
+     "strand": "-",
+     "length_aa": 200,
+     "product": "RNA polymerase sigma factor"
+    },
+    {
+     "offset": 2,
+     "locus_tag": "Z4ZAO_50910",
+     "start": 3995469,
+     "end": 3995636,
+     "strand": "+",
+     "length_aa": 55,
+     "product": "hypothetical protein"
+    }
+   ],
+   "homolog": {
+    "locus_tag": "Z4ZAO_50890",
+    "protein_id": "GAC1207673.1",
+    "length": 1022,
+    "start": 3991749,
+    "end": 3994817,
+    "strand": "-",
+    "kmer5_containment": 0.052
+   },
+   "sigma": {
+    "locus_tag": "Z4ZAO_50900",
+    "start": 3994814,
+    "end": 3995416,
+    "strand": "-",
+    "product": "RNA polymerase sigma factor",
+    "length_aa": 200
+   },
+   "sigma_offset_in_transcription_direction": 1,
+   "same_strand": true,
+   "gap_nt": -4,
+   "motif": "GAACTTTCCTTCCATGGTCGGTGTC",
+   "motif_pos_rel_sigma_start": 67,
+   "ordinary_rnap_subunits": {
+    "beta": true,
+    "beta_prime": true,
+    "alpha": true,
+    "omega": false
+   },
+   "mobility_window_bp": 20000,
+   "n_cds_in_window": 34,
+   "mobility_genes": [],
+   "n_ecf_sigma": 40
+  }
+ },
+ "motif_specificity": {
+  "n_ecf_size_sigma": 132,
+  "n_strict_motif_hits": 4,
+  "n_paired_hits": 4,
+  "n_unpaired_hits": 0,
+  "n_variant_only": 0,
+  "per_genome": {
+   "GCF_003574315.2_Capsulimonas_corticalis": {
+    "n_ecf_sigma": 41,
+    "n_strict": 1,
+    "n_paired": 1,
+    "n_unpaired": 0,
+    "n_variant_only": 0,
+    "hits": [
+     [
+      "D5261_RS02295",
+      "GAACCCGCACTCGTCCGCCGGTGTC"
+     ]
+    ]
+   },
+   "GCA_021371935.1": {
+    "n_ecf_sigma": 25,
+    "n_strict": 1,
+    "n_paired": 1,
+    "n_unpaired": 0,
+    "n_variant_only": 0,
+    "hits": [
+     [
+      "LLG46_04145",
+      "GAACCTTTGCCTGGTGTGCGGTGTC"
+     ]
+    ]
+   },
+   "GCA_039679645.1": {
+    "n_ecf_sigma": 26,
+    "n_strict": 1,
+    "n_paired": 1,
+    "n_unpaired": 0,
+    "n_variant_only": 0,
+    "hits": [
+     [
+      "ABFD83_00085",
+      "GAACCTTTATCAAGTGCGCGGTGTC"
+     ]
+    ]
+   },
+   "GCA_057547955.1": {
+    "n_ecf_sigma": 40,
+    "n_strict": 1,
+    "n_paired": 1,
+    "n_unpaired": 0,
+    "n_variant_only": 0,
+    "hits": [
+     [
+      "Z4ZAO_50900",
+      "GAACTTTCCTTCCATGGTCGGTGTC"
+     ]
+    ]
+   }
+  },
+  "other_sigma_without_motif": 128,
+  "check_4_of_4_vs_0_of_128": true
+ },
+ "ordinary_subunits_4of4": true,
+ "ordinary_subunits_detail": {
+  "beta": 4,
+  "beta_prime": 4,
+  "alpha": 4,
+  "omega": 3
+ },
+ "mobility_genes_total": 0,
+ "active_site": {
+  "homolog": "A0A1F6CQV8 / OGG51546.1 (1,001 aa)",
+  "active_site_12_of_12": true,
+  "n_match": 12,
+  "n_requested": 12,
+  "residues": {
+   "beta_prime_425": {
+    "pos": 677,
+    "residue": "R",
+    "expect": "R",
+    "match": true
+   },
+   "beta_prime_458": {
+    "pos": 710,
+    "residue": "N",
+    "expect": "N",
+    "match": true
+   },
+   "beta_prime_460": {
+    "pos": 712,
+    "residue": "D",
+    "expect": "D",
+    "match": true
+   },
+   "beta_prime_462": {
+    "pos": 714,
+    "residue": "D",
+    "expect": "D",
+    "match": true
+   },
+   "beta_prime_464": {
+    "pos": 716,
+    "residue": "D",
+    "expect": "D",
+    "match": true
+   },
+   "beta_prime_780": {
+    "pos": 936,
+    "residue": "R",
+    "expect": "R",
+    "match": true
+   },
+   "beta_813": {
+    "pos": 287,
+    "residue": "E",
+    "expect": "E",
+    "match": true
+   },
+   "beta_814": {
+    "pos": 288,
+    "residue": "D",
+    "expect": "D",
+    "match": true
+   },
+   "beta_1065": {
+    "pos": 309,
+    "residue": "K",
+    "expect": "K",
+    "match": true
+   },
+   "beta_1073": {
+    "pos": 317,
+    "residue": "K",
+    "expect": "K",
+    "match": true
+   },
+   "beta_1106": {
+    "pos": 350,
+    "residue": "R",
+    "expect": "R",
+    "match": true
+   },
+   "beta_1237": {
+    "pos": 425,
+    "residue": "H",
+    "expect": "H",
+    "match": true
+   }
+  },
+  "sequence_checks": {
+   "NADFDGD_710_716": true,
+   "R677": true,
+   "N710": true,
+   "D712": true,
+   "D714": true,
+   "D716": true,
+   "R936": true,
+   "E287": true,
+   "D288": true,
+   "K309": true,
+   "K317": true,
+   "R350": true,
+   "H425": true,
+   "sigma_facing_A562": true,
+   "R565": true,
+   "A582": true
+  },
+  "DxDxD": [
+   712,
+   714,
+   716
+  ],
+  "DxDxD_context": "QNADFDGDQAA",
+  "DxDxD_by_homolog": {
+   "A0A1F6CQV8_Handelsmanbacteria_AFDB": {
+    "length": 1001,
+    "DxDxD": [
+     712,
+     714,
+     716
+    ],
+    "context": "QNADFDGDQAA",
+    "retained3": true,
+    "D462_D464": true
+   },
+   "A0A402D2U4_Capsulimonas_corticalis": {
+    "length": 1055,
+    "DxDxD": [
+     763,
+     765,
+     767
+    ],
+    "context": "MNADFDGDLGA",
+    "retained3": true,
+    "D462_D464": true
+   },
+   "A0ABQ3VIF9_Dictyobacter_formicarum": {
+    "length": 1019,
+    "DxDxD": [
+     728,
+     730,
+     732
+    ],
+    "context": "IQADFDGDQVA",
+    "retained3": true,
+    "D462_D464": true
+   },
+   "A0ABQ6FUT1_Dictyobacter_halimunensis": {
+    "length": 1014,
+    "DxDxD": [
+     727,
+     729,
+     731
+    ],
+    "context": "IQTDFDGDQVA",
+    "retained3": true,
+    "D462_D464": true
+   },
+   "Capsulimonas_corticali:WP_165864517.1": {
+    "length": 1055,
+    "DxDxD": [
+     763,
+     765,
+     767
+    ],
+    "context": "MNADFDGDLGA",
+    "retained3": true,
+    "D462_D464": true
+   },
+   "bacterium_PGAP_PRJNA74:MCE5322492.1": {
+    "length": 1007,
+    "DxDxD": [
+     726,
+     728,
+     730
+    ],
+    "context": "LNSDNDGDQAA",
+    "retained3": true,
+    "D462_D464": true
+   },
+   "Armatimonadota_PGAP_PR:MEN6355459.1": {
+    "length": 1004,
+    "DxDxD": [
+     724,
+     726,
+     728
+    ],
+    "context": "LNSDFDGDQAA",
+    "retained3": true,
+    "D462_D464": true
+   },
+   "Ktedonobacterales_Z4_9:GAC1207673.1": {
+    "length": 1022,
+    "DxDxD": [
+     730,
+     732,
+     734
+    ],
+    "context": "LQANFDGDQAA",
+    "retained3": false,
+    "D462_D464": true
+   }
+  },
+  "DxDxD_retained_3of3": 7,
+  "DxDxD_D462_D464_retained": 8,
+  "n_homolog_entries": 8
+ },
+ "structure_tm": {
+  "AFDB_model": "AF-A0A1F6CQV8-F1 v6 (1,001 aa)",
+  "reference": "RCSB 6ALH (E. coli RNAP elongation complex; beta chain I, beta' chain J)",
+  "tm_score": 0.929,
+  "n_pairs": 987,
+  "median_ca_distance_A": 1.7,
+  "blocks_beta": [
+   [
+    2,
+    515
+   ]
+  ],
+  "blocks_beta_prime": [
+   [
+    525,
+    1001
+   ]
+  ],
+  "gap_sensitivity": {
+   "gap_m005_tm": 0.929,
+   "gap_m05_tm": 0.6,
+   "gap_m05_n_pairs": 652
+  },
+  "afdb_plddt": {
+   "n": 1001,
+   "mean": 91.5082217782218,
+   "median": 93.75,
+   "very_high_ge90": 0.7202797202797203,
+   "low_lt70": 0.026973026973026972,
+   "min": 39.72,
+   "max": 98.69
+  },
+  "caveat": "self-implemented multistart TM (DP + Kabsch), not official TM-align; gap-sensitive"
+ },
+ "mobility_saved_result": {
+  "GCF_003574315.2_Capsulimonas_corticalis_complete": {
+   "n_cds": 29,
+   "mobility": []
+  },
+  "GCA_021371935.1_bacterium_PGAP_PRJNA743546": {
+   "n_cds": 38,
+   "mobility": []
+  },
+  "GCA_039679645.1_Armatimonadota_PGAP_PRJNA743546": {
+   "n_cds": 32,
+   "mobility": []
+  },
+  "GCA_057547955.1_Ktedonobacterales_Z4_9_RIKEN": {
+   "n_cds": 34,
+   "mobility": []
+  }
+ },
+ "prior_audit_ledger": {
+  "prior_audits_found": 0,
+  "conclusion": "선행 감사 0팀 재확인 (2026-12-27 12:00–12:30 KST). #269는 완전 빈자리.",
+  "sources": [
+   "GitHub repository search API",
+   "Zenodo API (q=\"Claude Conjectures\", size 25 → 36 records)",
+   "Europe PMC",
+   "web_search",
+   "EvoMeter snapshot (tmp/scout-2026-12-27/evometer.html)",
+   "scouting snapshot 2026-12-27 11:39 KST (research/conjecture-scouting-2026-12-27.md)"
+  ],
+  "non_audit_mentions": [
+   "atomgrants.com grant listing (third-party)",
+   "harukascience note.com one-line guide (2026-12-19)",
+   "bbuchfink/diamond wiki users list (2026-12-19)",
+   "adit-chandra/claude-conjectures mirror"
+  ]
+ },
+ "checks_summary": {
+  "carrier_checks_all_true": true,
+  "four_genome_synteny_5of5": true,
+  "motif_4of4_vs_0of128": true,
+  "active_site_12of12": true,
+  "ordinary_subunits_4of4": true,
+  "mobility_0of4": true,
+  "prior_audits_found": 0
+ }
+}

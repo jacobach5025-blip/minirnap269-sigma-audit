@@ -1,0 +1,76 @@
+{
+ "generated": "2026-12-27 KST",
+ "checks": {
+  "hom_equals_AFDB_A0A1F6CQV8": true,
+  "hom_len_1001": true,
+  "sigma_len_199": true,
+  "motif_present": true,
+  "motif_seq": "GAACCTTTGTCTCTCCGCCGGTGTC",
+  "motif_rel_start": -45,
+  "motif_rel_end": -21,
+  "dna_len_50": true,
+  "dna_window_rel": [
+   -55,
+   -6
+  ],
+  "dna_contains_motif": true,
+  "dna_TS_is_rc": true,
+  "tss_rel": -14,
+  "rna_4mer": "CAUA",
+  "rna_pairs_template": true,
+  "rna_in_window": true
+ },
+ "sequences": {
+  "miniRNAP_A0A1F6CQV8_OGG51546.1": {
+   "len": 1001,
+   "sha256": "d0e8ce5fbfa58ba2385e543b041110715fbec281780b2df76b55fc1d7bc29539",
+   "source": "GenBank MFKF01000180.1 CDS A3F84_11330; AlphaFold DB AF-A0A1F6CQV8-F1 seq identical"
+  },
+  "ECF_sigma_OGG51547.1": {
+   "len": 199,
+   "sha256": "e83982d53795ed14a0b1cbe5131aa267cd65c7c84c3f4efc1b62ad54581be7f7",
+   "source": "GenBank MFKF01000180.1 CDS A3F84_11335 (overlaps/adjacent upstream on minus strand)"
+  },
+  "promoter_NTS": {
+   "len": 50,
+   "seq": "AGAAAAAAATGAACCTTTGTCTCTCCGCCGGTGTCCTGGGGCATAGAGGG",
+   "sha256": "8256e39b0af137725674afaf988aba66b422af21436452358693493a4924c40e",
+   "rel": [
+    -55,
+    -6
+   ]
+  },
+  "promoter_TS": {
+   "len": 50,
+   "seq": "CCCTCTATGCCCCAGGACACCGGCGGAGAGACAAAGGTTCATTTTTTTCT",
+   "sha256": "42c272ec53811ae6f6ff26b0f4cb4ae1c7f057d30edc5b79ce40f946d014b7e4"
+  },
+  "RNA_4mer": {
+   "seq": "CAUA",
+   "tss_rel_to_sigma_start_codon": -14
+  },
+  "YonO_O31945": {
+   "len": 839,
+   "sha256": "22e8bd8169081609dbf040ccb44497692ea8c977420781363e5b52cb0f199a72"
+  }
+ },
+ "promoter": {
+  "motif": "GAACCTTTGTCTCTCCGCCGGTGTC",
+  "motif_consensus": "GAAC-N15-17-GTGTC",
+  "motif_rel_to_sigma_start": [
+   -45,
+   -21
+  ],
+  "spacer_N": 16,
+  "note": "upstream of A3F84_11335 (minus strand); sequence is the coding/non-template strand 5->3"
+ },
+ "design_notes": {
+  "DNA": "50 bp duplex: 10 bp 5' flank + 25 nt motif + 15 bp 3' flank (relative -55..-6); two dnaSequence chains (non-template + reverse complement)",
+  "RNA": "4-nt RNA = coding-strand bases at predicted TSS (-14..-11, 7 nt after the -10 GTGTC hexamer); TSS is a prediction (convention: σ70 TSS ~7 nt downstream of -10). Alternative designs: 3-nt nanoRNA or no RNA.",
+  "seeds": [
+   "269001",
+   "269002",
+   "269003"
+  ]
+ }
+}

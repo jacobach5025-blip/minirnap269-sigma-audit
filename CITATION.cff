@@ -1,0 +1,64 @@
+# 업데이트: 2026-12-27 14:22 KST
+cff-version: 1.2.0
+message: "If you use this manuscript, dataset or code, please cite this record (v1.0.0, local preprint package, no DOI assigned) and the prior work it builds on (Claude Conjecture #269, Version 3, 2026-12-17, https://conjectures.claude.com/genome-gazing/269; GenBank MFKF01000180.1; AlphaFold DB AF-A0A1F6CQV8-F1 v6; PDB 6ALH)."
+type: software
+title: "An independent computational audit of Claude Conjecture #269: beta/beta'-fused miniature RNA polymerase paired with an ECF sigma factor — five-locus synteny, promoter-motif specificity (4/4 vs 0/128), GenBank recovery of the paired sigma OGG51547.1, and a five-model AlphaFold Server complex"
+abstract: >-
+  Independent computational audit of Claude Conjecture #269 (A protein encoded beside a sigma factor in diverse
+  bacteria may be a miniature RNA polymerase; Version 3, 2026-12-17). Phase 1 re-verifies the carrier locus from
+  GenBank MFKF01000180.1 (11,035 bp): the paired ECF sigma of the modelled carrier, absent from the conjecture's
+  data list, is recovered as OGG51547.1 (A3F84_11335, 199 aa; same minus strand; 1-nt gap from the mini-RNAP CDS
+  A3F84_11330 = OGG51546.1 = A0A1F6CQV8, 1,001 aa; UniProt A0A1F6CQV8 DELETED), with the motif GAAC-N16-GTGTC at
+  -45..-21 of the sigma start codon. Synteny is 5/5 across four carrier genomes plus the carrier scaffold (sigma
+  immediately upstream, same strand, 1-4 bp overlap or 1-nt gap; motifs at -47/-47/-47/-67/-45). Among 132
+  annotated ECF-size sigma genes (140-320 aa) in the four genomes the strict motif occurs in 4 (all paired sigma)
+  and in 0/128 other sigma genes; ordinary RNAP beta, beta', alpha are annotated in 4/4 (omega 3/4); no mobility
+  gene within +/-20 kb (0/4). The A0A1F6CQV8 sequence carries all 12 E. coli beta/beta' catalytic residues (12/12;
+  NADFDGD at 710-716) and the sigma-facing pattern R275->A562 (absent), R278->R565 (retained), E295->A582 (absent).
+  In-house multi-start TM-score of AlphaFold DB AF-A0A1F6CQV8-F1 v6 vs PDB 6ALH is 0.929 (987 pairs, median CA
+  1.70 A; gap-sensitive: 0.600 at gap -0.5). Phase 2: one AlphaFold Server job x 5 models (miniRNAP269_sigma, seed
+  269002; chain A mini-RNAP 1,001 aa + chain B OGG51547.1 199 aa = 1,200 aa): ipTM 0.74-0.75, pTM 0.84-0.85,
+  has_clash 0.0 (5/5); cross-chain PAE minimum 2.20-2.30 A (B->A, at B49-A578 in 5/5) and 2.50-2.70 A (A->B);
+  mini-RNAP pLDDT 91.57-91.84; sigma pLDDT 65.17-66.70 and sigma chain pTM 0.47-0.48. Interface (<=4.5 A heavy
+  atom): 64-89 residues on A and 49-66 on B per model; 5/5 core 53 (A) + 38 (B) residues and 80 residue pairs;
+  min backbone distance 2.48-3.12 A; 19-38 salt bridges, 30-38 side-chain polar contacts, 1-3 backbone H-bonds.
+  The sigma reaches the rim of the NADFDGD loop: D712/D714/D716 carboxylates 3.54-4.31 / 3.69-5.07 / 2.76-5.60 A
+  from sigma atoms (sigma F110 packs against D714/D716), R677 2.46-5.61 A, and the retained R565 salt-bridges
+  sigma D47 (3.09-3.29 A); loop SASA 617.4-631.0 A^2 vs 637.9 A^2 unbound (<=3.2 % occluded). Interface PAE over
+  contact pairs averages 14.4-16.8 A (median 15.5-17.8 A), cross-chain A->B PAE median 15.9-17.1 A; sigma
+  C-terminal half re-orients across models (chain B RMSD up to 14.4 A; chain A 0.33-0.48 A; core interface A
+  0.24-0.38 A). AF3 templates: chain A on RNAP beta (6WVJ, 7MKN); chain B on ECF sigma structures (6IN7, 1OR7,
+  5WUQ, 6JCY; 155-189 of 199 residues). Scoped prior-audit ledger: 0 prior audits in searched public indexes
+  (GitHub API, Zenodo API, Europe PMC, web search, EvoMeter snapshot; X not searched); not a priority claim.
+  NOT claimed: transcription, sigma binding or catalysis (in vitro untested); specificity (no negative-control
+  sigma run); promoter DNA/RNA binding (job not run); reproduction of the conjecture's large-scale statistics
+  (241 species, 2,072 homologs, dN/dS, contact-rank percentiles; [미확인]); five models share one seed.
+authors:
+  - name: "Gilboda (@gilboda1), Ph.D."
+    alias: gilboda1
+    orcid: "https://orcid.org/0009-0007-7658-6561"
+version: "1.0.0"
+date-released: 2026-12-27
+license: CC-BY-4.0
+keywords:
+  - Claude Conjecture 269
+  - mini-RNAP
+  - beta/beta' fusion
+  - ECF sigma factor
+  - OGG51547.1
+  - OGG51546.1
+  - A0A1F6CQV8
+  - GAAC-N16-GTGTC
+  - synteny
+  - promoter motif
+  - AlphaFold Server
+  - AlphaFold 3
+  - interface
+  - PAE
+  - NADFDGD
+  - active site
+  - Handelsmanbacteria
+  - Ktedonobacterales
+  - preprint
+# v1.0.0 — local preprint package under publish/minirnap269-sigma-audit/ — no DOI assigned (not submitted)
+url: "https://conjectures.claude.com/genome-gazing/269"
