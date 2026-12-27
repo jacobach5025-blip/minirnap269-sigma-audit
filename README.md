@@ -1,7 +1,12 @@
-# #269 mini-RNAP + paired ECF σ — independent computational preprint package (local build)
+# #269 mini-RNAP + paired ECF σ — independent computational preprint package (public preprint; Zenodo Version DOI 10.5281/zenodo.25677122; Concept DOI 10.5281/zenodo.25677121)
 
-**업데이트: 2026-12-27 14:22 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **Status: local preprint package (not submitted; no DOI assigned)**
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677122-brightgreen.svg)](https://doi.org/10.5281/zenodo.25677122)
+[![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.25677121-blue.svg)](https://doi.org/10.5281/zenodo.25677121)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7658--6561-A6CE39.svg)](https://orcid.org/0009-0007-7658-6561)
+
+**업데이트: 2026-12-27 14:41 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25677122](https://doi.org/10.5281/zenodo.25677122)** · **Concept DOI: [10.5281/zenodo.25677121](https://doi.org/10.5281/zenodo.25677121)** (all versions)
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
+**Status:** public preprint — GitHub [jacobach5025-blip/minirnap269-sigma-audit](https://github.com/jacobach5025-blip/minirnap269-sigma-audit) · Release [`v1.0.0`](https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.0.0) · Zenodo record [25677122](https://zenodo.org/records/25677122) (v1.0.0, Preprint)
 
 **English manuscript:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Korean PDF:** [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf)
 **Licence:** code MIT (`LICENSE`) · text, tables, figures CC BY 4.0 (`LICENSE-DATA`) · AF3-derived data under the AlphaFold Server Output Terms of Use (`terms_of_use.md`)
@@ -70,7 +75,7 @@ It combines:
 | `MANUSCRIPT.md` | Full English manuscript (abstract, methods, results, limitations, references, Appendices A–C) |
 | `MANUSCRIPT_KO.pdf` | Korean manuscript PDF (ReportLab, Noto Sans/Serif KR; 12 pages; cover, document-info table, version history, header/footer with `업데이트` stamp, all three figures and tables) |
 | `README.md` | This file |
-| `CITATION.cff` | Citation metadata (author: Gilboda (@gilboda1), Ph.D.; ORCID 0009-0007-7658-6561; v1.0.0; no DOI — local package) |
+| `CITATION.cff` | Citation metadata (author: Gilboda (@gilboda1), Ph.D.; ORCID 0009-0007-7658-6561; v1.0.0 Version DOI 10.5281/zenodo.25677122; Concept DOI 10.5281/zenodo.25677121) |
 | `NOTICE.md` | Attribution, AI-collaboration notice, prior-work respect, AF3 terms, what the package does NOT claim |
 | `LICENSE`, `LICENSE-DATA`, `terms_of_use.md` | MIT (code) · CC BY 4.0 (text, tables, figures) · AlphaFold Server Output Terms of Use (verbatim) |
 | `inputs/` | 3 AF3 job-request JSONs (only the complex seed 269002 was run), `MINIRNAP_269_sequences_verified.fasta`, `MINIRNAP_269_sequence_metadata.json`, `README_inputs.md` |
@@ -111,3 +116,7 @@ Requirements: Python 3.12, `numpy>=1.24`, `pandas>=2.0`, `matplotlib>=3.7`, `bio
 ## 5. Limitations in one paragraph
 
 The #269 hypothesis passes a **locus- and motif-level** re-verification (5/5 synteny, GAAC-N16-GTGTC in 4/4 paired σ vs 0/128 other ECF-size σ, 12/12 catalytic residues, in-house TM 0.929 vs 6ALH — gap-sensitive), and the missing paired σ is recovered as OGG51547.1 (199 aa). The AF3 complex is a **moderate, patchy structural hypothesis**: ipTM 0.74–0.75 and a 2.2–2.3 Å PAE minimum at σ-B49–A578, a 5/5 core of 53 A + 38 B residues (80 pairs) dominated by salt bridges, R565–D47, and a σ surface reaching the rim of the `NADFDGD` loop (D716 2.76–5.60 Å; loop occlusion ≤3.2 %) — but σ chain pTM 0.47–0.48 and pLDDT 65–67, a template-driven σ fold (6IN7/1OR7/5WUQ/6JCY), a median cross-chain PAE of ~16 Å, a close and unusual F110–carboxylate contact, **no negative-control σ, no promoter-DNA/RNA complex, no wet-lab data**, and five models from one seed. The conjecture's large-scale statistics remain **[미확인]**.
+
+---
+
+**Suggested citation:** Gilboda (@gilboda1), Ph.D. *An independent computational audit of Claude Conjecture #269: β/β′-fused miniature RNA polymerase paired with an ECF σ factor — five-locus synteny, promoter-motif specificity (4/4 vs 0/128), GenBank recovery of the paired σ OGG51547.1, and a five-model AlphaFold Server complex.* Version 1.0.0, 2026-12-27 (업데이트: 2026-12-27 14:41 KST). Zenodo v1.0.0 Version DOI [10.5281/zenodo.25677122](https://doi.org/10.5281/zenodo.25677122) (Concept DOI [10.5281/zenodo.25677121](https://doi.org/10.5281/zenodo.25677121); record <https://zenodo.org/records/25677122>); GitHub Release v1.0.0 (<https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.0.0>); ORCID 0009-0007-7658-6561.

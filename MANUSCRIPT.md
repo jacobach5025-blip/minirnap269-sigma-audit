@@ -1,8 +1,9 @@
 # An independent computational audit of Claude Conjecture #269: β/β′-fused miniature RNA polymerase paired with an ECF σ factor — five-locus synteny, promoter-motif specificity (4/4 vs 0/128), GenBank recovery of the paired σ OGG51547.1, and a five-model AlphaFold Server complex
 
-**업데이트: 2026-12-27 14:22 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **Status: local preprint package (not submitted; no DOI assigned)**
+**업데이트: 2026-12-27 14:41 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **Status: public preprint — GitHub [jacobach5025-blip/minirnap269-sigma-audit](https://github.com/jacobach5025-blip/minirnap269-sigma-audit), Release [`v1.0.0`](https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.0.0); Zenodo record [25677122](https://zenodo.org/records/25677122) (v1.0.0, Preprint)**
 
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
+**DOI:** [10.5281/zenodo.25677122](https://doi.org/10.5281/zenodo.25677122) (v1.0.0 Version DOI; Concept DOI [10.5281/zenodo.25677121](https://doi.org/10.5281/zenodo.25677121); Zenodo record <https://zenodo.org/records/25677122>)
 
 **Conjecture audited:** Claude Conjecture #269, *"A protein encoded beside a sigma factor in diverse bacteria may be a miniature RNA polymerase"*, Version 3, 2026-12-17, <https://conjectures.claude.com/genome-gazing/269> (status `conjecture`, Open; page `content_sha256 1018a30d…9400e00`).
 

@@ -1,10 +1,11 @@
 # NOTICE — provenance, attribution, terms and scope
 
-**업데이트: 2026-12-27 14:22 KST** · **Version 1.0.0** · Author: **Gilboda (@gilboda1), Ph.D.** · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
+**업데이트: 2026-12-27 14:41 KST** · **Version 1.0.0** · Author: **Gilboda (@gilboda1), Ph.D.** · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
+**Status:** public preprint — GitHub [jacobach5025-blip/minirnap269-sigma-audit](https://github.com/jacobach5025-blip/minirnap269-sigma-audit) (Release [`v1.0.0`](https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.0.0)) · Zenodo record [25677122](https://zenodo.org/records/25677122) (v1.0.0 Version DOI [10.5281/zenodo.25677122](https://doi.org/10.5281/zenodo.25677122); Concept DOI [10.5281/zenodo.25677121](https://doi.org/10.5281/zenodo.25677121); resource type Preprint)
 
 ## 1. What this package is
 
-A local, computational preprint package that independently audits **Claude Conjecture #269** (*"A protein encoded beside a sigma factor in diverse bacteria may be a miniature RNA polymerase"*, Version 3, 2026-12-17, <https://conjectures.claude.com/genome-gazing/269>) [1]. It re-verifies the conjecture's locus-level, motif-level, active-site and fold claims, recovers the paired σ factor missing from the conjecture's data list, and reports a five-model AlphaFold Server (AF3) complex of the mini-RNAP with that σ.
+A public, computational preprint package that independently audits **Claude Conjecture #269** (*"A protein encoded beside a sigma factor in diverse bacteria may be a miniature RNA polymerase"*, Version 3, 2026-12-17, <https://conjectures.claude.com/genome-gazing/269>) [1]. It re-verifies the conjecture's locus-level, motif-level, active-site and fold claims, recovers the paired σ factor missing from the conjecture's data list, and reports a five-model AlphaFold Server (AF3) complex of the mini-RNAP with that σ.
 
 It is **not peer reviewed**, contains **no wet-lab data**, and is **not medical advice**.
 
@@ -24,7 +25,7 @@ Public database records are **not redistributed** in this package except the sma
 
 ## 3. AI-collaboration notice
 
-The analysis scripts, tables, figures and manuscript were prepared by an AI research assistant (Pickle) working for and under the direction of Gilboda (@gilboda1), Ph.D., who set the scope, approved the local-only build, and is the author of record. All numbers were recomputed from raw public data and raw AF3 output by the scripts in `scripts/`, not copied from the conjecture page.
+The analysis scripts, tables, figures and manuscript were prepared by an AI research assistant (Pickle) working for and under the direction of Gilboda (@gilboda1), Ph.D., who set the scope, approved the build and its public preprint release, and is the author of record. All numbers were recomputed from raw public data and raw AF3 output by the scripts in `scripts/`, not copied from the conjecture page.
 
 ## 4. Prior-work respect
 

@@ -1,6 +1,6 @@
-# 업데이트: 2026-12-27 14:22 KST
+# 업데이트: 2026-12-27 14:41 KST
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (v1.0.0, local preprint package, no DOI assigned) and the prior work it builds on (Claude Conjecture #269, Version 3, 2026-12-17, https://conjectures.claude.com/genome-gazing/269; GenBank MFKF01000180.1; AlphaFold DB AF-A0A1F6CQV8-F1 v6; PDB 6ALH)."
+message: "If you use this manuscript, dataset or code, please cite this record (v1.0.0; Version DOI 10.5281/zenodo.25677122; Concept DOI 10.5281/zenodo.25677121 — resolves to the latest version; Zenodo record https://zenodo.org/records/25677122; GitHub Release v1.0.0) and the prior work it builds on (Claude Conjecture #269, Version 3, 2026-12-17, https://conjectures.claude.com/genome-gazing/269; GenBank MFKF01000180.1; AlphaFold DB AF-A0A1F6CQV8-F1 v6; PDB 6ALH)."
 type: software
 title: "An independent computational audit of Claude Conjecture #269: beta/beta'-fused miniature RNA polymerase paired with an ECF sigma factor — five-locus synteny, promoter-motif specificity (4/4 vs 0/128), GenBank recovery of the paired sigma OGG51547.1, and a five-model AlphaFold Server complex"
 abstract: >-
@@ -33,6 +33,8 @@ abstract: >-
   NOT claimed: transcription, sigma binding or catalysis (in vitro untested); specificity (no negative-control
   sigma run); promoter DNA/RNA binding (job not run); reproduction of the conjecture's large-scale statistics
   (241 species, 2,072 homologs, dN/dS, contact-rank percentiles; [미확인]); five models share one seed.
+  No wet-lab data; not peer reviewed. Public preprint (GitHub Release v1.0.0; Zenodo record 25677122,
+  Version DOI 10.5281/zenodo.25677122; Concept DOI 10.5281/zenodo.25677121, resource type Preprint). No priority claim.
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
@@ -60,5 +62,23 @@ keywords:
   - Handelsmanbacteria
   - Ktedonobacterales
   - preprint
-# v1.0.0 — local preprint package under publish/minirnap269-sigma-audit/ — no DOI assigned (not submitted)
-url: "https://conjectures.claude.com/genome-gazing/269"
+# v1.0.0 (this version) — Version DOI: 10.5281/zenodo.25677122 — Concept DOI (all versions): 10.5281/zenodo.25677121 — Zenodo record (v1.0.0): https://zenodo.org/records/25677122 — GitHub: https://github.com/jacobach5025-blip/minirnap269-sigma-audit — Release v1.0.0 (id 499214689): https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-27 14:41 KST
+doi: "10.5281/zenodo.25677122"
+url: "https://github.com/jacobach5025-blip/minirnap269-sigma-audit"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25677122"
+    description: "Version DOI of v1.0.0 (this version; Zenodo record 25677122, resource type Preprint)"
+  - type: doi
+    value: "10.5281/zenodo.25677121"
+    description: "Concept DOI (all versions; resolves to the latest version, v1.0.0)"
+  - type: url
+    value: "https://zenodo.org/records/25677122"
+    description: "Zenodo record (v1.0.0; Preprint)"
+  - type: url
+    value: "https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.0.0"
+    description: "GitHub Release v1.0.0 (id 499214689)"
+  - type: url
+    value: "https://github.com/jacobach5025-blip/minirnap269-sigma-audit"
+    description: "GitHub repository"
+# Related records: Claude Conjecture #269 https://conjectures.claude.com/genome-gazing/269

@@ -5,7 +5,7 @@ derived results (results/), the figures (figures/) and the AF3 input JSON files
 (inputs/) to the extent they are authored works of the author.
 
 Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0, 2026-12-27.
-업데이트: 2026-12-27 14:22 KST
+업데이트: 2026-12-27 14:41 KST
 
 You are free to:
   • Share — copy and redistribute the material in any medium or format
@@ -33,3 +33,13 @@ AlphaFold Server Output Terms of Use (terms_of_use.md). No AF3 coordinates
 package. Public database records (GenBank MFKF01000180.1, NCBI Datasets
 genomes, AlphaFold DB, RCSB PDB, UniProt/UniParc) remain under the terms of
 their original providers; see NOTICE.md.
+
+Suggested attribution:
+  Gilboda (@gilboda1), Ph.D. "An independent computational audit of Claude
+  Conjecture #269: β/β′-fused miniature RNA polymerase paired with an ECF σ
+  factor — five-locus synteny, promoter-motif specificity (4/4 vs 0/128),
+  GenBank recovery of the paired σ OGG51547.1, and a five-model AlphaFold
+  Server complex." Version 1.0.0, 2026-12-27 (업데이트: 2026-12-27 14:41 KST).
+  Public preprint — GitHub Release v1.0.0; Zenodo v1.0.0 Version DOI
+  10.5281/zenodo.25677122 (Concept DOI 10.5281/zenodo.25677121; Zenodo
+  record 25677122); ORCID 0009-0007-7658-6561.
