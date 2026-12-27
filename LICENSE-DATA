@@ -4,8 +4,8 @@ This licence applies to the manuscript (MANUSCRIPT.md, MANUSCRIPT_KO.pdf), the
 derived results (results/), the figures (figures/) and the AF3 input JSON files
 (inputs/) to the extent they are authored works of the author.
 
-Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0, 2026-12-27.
-업데이트: 2026-12-27 14:41 KST
+Copyright (c) 2026 Gilboda (@gilboda1). Version 1.1.0 (local build pending release), 2026-12-27.
+업데이트: 2026-12-27 15:05 KST
 
 You are free to:
   • Share — copy and redistribute the material in any medium or format
@@ -25,9 +25,12 @@ No warranties are given. The full legal text of CC BY 4.0 is available at:
 https://creativecommons.org/licenses/by/4.0/legalcode
 
 AlphaFold Server output (summary confidence metrics, PAE-derived statistics,
-pLDDT, distances, contacts, SASA and RMSDs from the one completed job:
-miniRNAP269_sigma, seed 269002, chain A mini-RNAP 1,001 aa + chain B ECF sigma
-OGG51547.1 199 aa, 5 models) is NOT relicensed here and remains subject to the
+pLDDT, distances, contacts, SASA and RMSDs from the four completed jobs:
+miniRNAP269_sigma seed 269002 [complex], miniRNAP269_sigma_scrambled seed
+269009 [scrambled-sigma control], miniRNAP269_sigma_DNA_RNA4 seed 269003
+[five-body holoenzyme attempt], miniRNAP_269_A0A1F6CQV8_monomer seed 269001
+[monomer]; 5 models each, 20 models total) is NOT relicensed here and remains
+subject to the
 AlphaFold Server Output Terms of Use (terms_of_use.md). No AF3 coordinates
 (mmCIF), full-data JSON, PAE matrices or MSAs are redistributed in this
 package. Public database records (GenBank MFKF01000180.1, NCBI Datasets
@@ -38,8 +41,10 @@ Suggested attribution:
   Gilboda (@gilboda1), Ph.D. "An independent computational audit of Claude
   Conjecture #269: β/β′-fused miniature RNA polymerase paired with an ECF σ
   factor — five-locus synteny, promoter-motif specificity (4/4 vs 0/128),
-  GenBank recovery of the paired σ OGG51547.1, and a five-model AlphaFold
-  Server complex." Version 1.0.0, 2026-12-27 (업데이트: 2026-12-27 14:41 KST).
-  Public preprint — GitHub Release v1.0.0; Zenodo v1.0.0 Version DOI
+  GenBank recovery of the paired σ OGG51547.1, a five-model AlphaFold Server
+  complex, a scrambled-σ negative control, a five-body holoenzyme attempt and
+  a monomer fold (20 AF3 models, 4 jobs)." Version 1.1.0 — local build pending
+  release, 2026-12-27 (업데이트: 2026-12-27 15:05 KST).
+  v1.0.0 (published): GitHub Release v1.0.0; Zenodo v1.0.0 Version DOI
   10.5281/zenodo.25677122 (Concept DOI 10.5281/zenodo.25677121; Zenodo
-  record 25677122); ORCID 0009-0007-7658-6561.
+  record 25677122); ORCID 0009-0007-7658-6561. v1.1.0 has no DOI yet.

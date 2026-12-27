@@ -1,8 +1,8 @@
-# 업데이트: 2026-12-27 14:41 KST
+# 업데이트: 2026-12-27 15:05 KST
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (v1.0.0; Version DOI 10.5281/zenodo.25677122; Concept DOI 10.5281/zenodo.25677121 — resolves to the latest version; Zenodo record https://zenodo.org/records/25677122; GitHub Release v1.0.0) and the prior work it builds on (Claude Conjecture #269, Version 3, 2026-12-17, https://conjectures.claude.com/genome-gazing/269; GenBank MFKF01000180.1; AlphaFold DB AF-A0A1F6CQV8-F1 v6; PDB 6ALH)."
+message: "If you use this manuscript, dataset or code, please cite this record and the prior work it builds on (Claude Conjecture #269, Version 3, 2026-12-17, https://conjectures.claude.com/genome-gazing/269; GenBank MFKF01000180.1; AlphaFold DB AF-A0A1F6CQV8-F1 v6; PDB 6ALH). v1.1.0 is a local build pending release; the published record is v1.0.0 (Version DOI 10.5281/zenodo.25677122; Concept DOI 10.5281/zenodo.25677121; Zenodo record https://zenodo.org/records/25677122; GitHub Release v1.0.0)."
 type: software
-title: "An independent computational audit of Claude Conjecture #269: beta/beta'-fused miniature RNA polymerase paired with an ECF sigma factor — five-locus synteny, promoter-motif specificity (4/4 vs 0/128), GenBank recovery of the paired sigma OGG51547.1, and a five-model AlphaFold Server complex"
+title: "An independent computational audit of Claude Conjecture #269: beta/beta'-fused miniature RNA polymerase paired with an ECF sigma factor — five-locus synteny, promoter-motif specificity (4/4 vs 0/128), GenBank recovery of the paired sigma OGG51547.1, a five-model AlphaFold Server complex, a scrambled-sigma negative control, a five-body holoenzyme attempt and a monomer fold (20 AF3 models, 4 jobs)"
 abstract: >-
   Independent computational audit of Claude Conjecture #269 (A protein encoded beside a sigma factor in diverse
   bacteria may be a miniature RNA polymerase; Version 3, 2026-12-17). Phase 1 re-verifies the carrier locus from
@@ -16,30 +16,49 @@ abstract: >-
   gene within +/-20 kb (0/4). The A0A1F6CQV8 sequence carries all 12 E. coli beta/beta' catalytic residues (12/12;
   NADFDGD at 710-716) and the sigma-facing pattern R275->A562 (absent), R278->R565 (retained), E295->A582 (absent).
   In-house multi-start TM-score of AlphaFold DB AF-A0A1F6CQV8-F1 v6 vs PDB 6ALH is 0.929 (987 pairs, median CA
-  1.70 A; gap-sensitive: 0.600 at gap -0.5). Phase 2: one AlphaFold Server job x 5 models (miniRNAP269_sigma, seed
-  269002; chain A mini-RNAP 1,001 aa + chain B OGG51547.1 199 aa = 1,200 aa): ipTM 0.74-0.75, pTM 0.84-0.85,
-  has_clash 0.0 (5/5); cross-chain PAE minimum 2.20-2.30 A (B->A, at B49-A578 in 5/5) and 2.50-2.70 A (A->B);
-  mini-RNAP pLDDT 91.57-91.84; sigma pLDDT 65.17-66.70 and sigma chain pTM 0.47-0.48. Interface (<=4.5 A heavy
-  atom): 64-89 residues on A and 49-66 on B per model; 5/5 core 53 (A) + 38 (B) residues and 80 residue pairs;
-  min backbone distance 2.48-3.12 A; 19-38 salt bridges, 30-38 side-chain polar contacts, 1-3 backbone H-bonds.
-  The sigma reaches the rim of the NADFDGD loop: D712/D714/D716 carboxylates 3.54-4.31 / 3.69-5.07 / 2.76-5.60 A
-  from sigma atoms (sigma F110 packs against D714/D716), R677 2.46-5.61 A, and the retained R565 salt-bridges
-  sigma D47 (3.09-3.29 A); loop SASA 617.4-631.0 A^2 vs 637.9 A^2 unbound (<=3.2 % occluded). Interface PAE over
-  contact pairs averages 14.4-16.8 A (median 15.5-17.8 A), cross-chain A->B PAE median 15.9-17.1 A; sigma
-  C-terminal half re-orients across models (chain B RMSD up to 14.4 A; chain A 0.33-0.48 A; core interface A
-  0.24-0.38 A). AF3 templates: chain A on RNAP beta (6WVJ, 7MKN); chain B on ECF sigma structures (6IN7, 1OR7,
-  5WUQ, 6JCY; 155-189 of 199 residues). Scoped prior-audit ledger: 0 prior audits in searched public indexes
-  (GitHub API, Zenodo API, Europe PMC, web search, EvoMeter snapshot; X not searched); not a priority claim.
-  NOT claimed: transcription, sigma binding or catalysis (in vitro untested); specificity (no negative-control
-  sigma run); promoter DNA/RNA binding (job not run); reproduction of the conjecture's large-scale statistics
-  (241 species, 2,072 homologs, dN/dS, contact-rank percentiles; [미확인]); five models share one seed.
-  No wet-lab data; not peer reviewed. Public preprint (GitHub Release v1.0.0; Zenodo record 25677122,
-  Version DOI 10.5281/zenodo.25677122; Concept DOI 10.5281/zenodo.25677121, resource type Preprint). No priority claim.
+  1.70 A; gap-sensitive: 0.600 at gap -0.5). Phase 2: FOUR AlphaFold Server jobs x 5 models = 20 models.
+  (1) v1.0.0 complex (miniRNAP269_sigma, seed 269002; chain A mini-RNAP 1,001 aa + chain B OGG51547.1 199 aa =
+  1,200 aa): ipTM 0.74-0.75, pTM 0.84-0.85, has_clash 0.0 (5/5); cross-chain PAE minimum 2.20-2.30 A (B->A, at
+  B49-A578 in 5/5) and 2.50-2.70 A (A->B); mini-RNAP pLDDT 91.57-91.84; sigma pLDDT 65.17-66.70 and sigma chain pTM
+  0.47-0.48. Interface (<=4.5 A heavy atom): 64-89 residues on A and 49-66 on B per model; 5/5 core 53 (A) + 38 (B)
+  residues and 80 residue pairs; min backbone distance 2.48-3.12 A; 19-38 salt bridges, 30-38 side-chain polar
+  contacts, 1-3 backbone H-bonds. The sigma reaches the rim of the NADFDGD loop: D712/D714/D716 carboxylates
+  3.54-4.31 / 3.69-5.07 / 2.76-5.60 A from sigma atoms (sigma F110 packs against D714/D716), R677 2.46-5.61 A, and
+  the retained R565 salt-bridges sigma D47 (3.09-3.29 A); loop SASA 617.4-631.0 A^2 vs 637.9 A^2 unbound (<=3.2 %
+  occluded). Interface PAE over contact pairs averages 14.4-16.8 A (median 15.5-17.8 A), cross-chain A->B PAE
+  median 15.9-17.1 A; sigma C-terminal half re-orients across models (chain B RMSD up to 14.4 A; chain A
+  0.33-0.48 A). AF3 templates: chain A on RNAP beta (6WVJ, 7MKN); chain B on ECF sigma structures (6IN7, 1OR7,
+  5WUQ, 6JCY; 155-189 of 199 residues). (2) v1.1.0 scrambled-sigma negative control (miniRNAP269_sigma_scrambled,
+  seed 269009; sequence-scrambled OGG51547.1, M1 fixed, amino-acid composition 100 % identical, identity 7.0 %):
+  ipTM 0.21-0.23, pTM 0.78, sigma chain pTM 0.17-0.18, cross-chain PAE min B->A 17.50-18.50 A, interface PAE mean
+  24.46-25.77 A, sigma pLDDT 28.20-29.59 (all-atom mean; CA mean 31.07-32.68; 0 % >=70), contact probability max
+  0.18 (0 pairs >=0.5). Yet the disordered sigma still gives 84-108 A / 52-74 B contact residues, 127-199 residue
+  pairs and 30-47 salt bridges (more than the real sigma's 19-38) and approaches 2.26-2.96 A from the NADFDGD loop;
+  R565 contacts it in 1/5 models only. The control rejects composition/charge random sticking but, being unfolded,
+  is not a folded non-paired ECF sigma control. (3) v1.1.0 five-body holoenzyme attempt (miniRNAP269_sigma_DNA_RNA4,
+  seed 269003; mini-RNAP + sigma + 50-bp promoter duplex C/D with GAAC-N16-GTGTC at C11-35 + 4-nt RNA CAUA, chain
+  E; 1,304 residues): ipTM 0.47-0.68, pTM 0.77-0.81; pair_iptm A-E 0.84-0.89, E->A PAE min 2.80-4.80 A but loop
+  710-716 -> RNA 1.39-1.94 A (steric overlap); DNA disordered (pLDDT 28.86-32.99), sigma-DNA pair_iptm 0.07-0.10,
+  B->C PAE min 18.3-21.0 A; sigma-mini-RNAP interface weakens (pair_iptm A-B 0.31-0.71; raw PAE min A->B 3.6-8.7 A);
+  has_clash 0.0 in all 5 despite inter-chain heavy-atom pairs < 2.0 A (min 0.52-1.94 A).
+  (4) v1.1.0 monomer (miniRNAP_269_A0A1F6CQV8_monomer, seed 269001; chain A only, 1,001 aa): pTM 0.92 (5/5),
+  has_clash 0.0 (5/5); full-length mean pLDDT 90.52-90.93 (all-atom) / 93.74-94.11 (CA); NADFDGD loop 710-716
+  all-atom mean 90.45-91.40; R565 all-atom mean 78.88-79.20 (CA 93.17-93.47); monomer fold matches complex chain A
+  (CA RMSD 0.93-1.89 A over 1,001 CA); adding the real sigma lowers mini-RNAP mean pLDDT by 1.9-2.5 (CA) /
+  2.6-3.3 (all-atom), the scrambled sigma by 3.9-4.6 / 4.6-5.4 (same-convention comparisons).
+  Scoped prior-audit ledger: 0 prior audits in searched public indexes (GitHub API, Zenodo API, Europe PMC, web
+  search, EvoMeter snapshot; X not searched); not a priority claim. NOT claimed: transcription, sigma binding or
+  catalysis (in vitro untested); specificity (no folded non-paired sigma control); promoter DNA/RNA binding (static
+  attempt failed to dock); reproduction of the conjecture's large-scale statistics (241 species, 2,072 homologs,
+  dN/dS, contact-rank percentiles; [미확인]); five models share one seed. No wet-lab data; not peer reviewed.
+  v1.0.0 published preprint: GitHub Release v1.0.0; Zenodo record 25677122 (Version DOI 10.5281/zenodo.25677122;
+  Concept DOI 10.5281/zenodo.25677121, resource type Preprint). v1.1.0 is a local build pending release; no new DOI
+  yet. No priority claim.
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
     orcid: "https://orcid.org/0009-0007-7658-6561"
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-27
 license: CC-BY-4.0
 keywords:
@@ -61,23 +80,29 @@ keywords:
   - active site
   - Handelsmanbacteria
   - Ktedonobacterales
+  - scrambled-sigma negative control
+  - five-body holoenzyme
+  - monomer fold
+  - RNA
+  - promoter DNA
   - preprint
-# v1.0.0 (this version) — Version DOI: 10.5281/zenodo.25677122 — Concept DOI (all versions): 10.5281/zenodo.25677121 — Zenodo record (v1.0.0): https://zenodo.org/records/25677122 — GitHub: https://github.com/jacobach5025-blip/minirnap269-sigma-audit — Release v1.0.0 (id 499214689): https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-27 14:41 KST
+# v1.1.0 (this build) — local build pending release, no DOI yet — 업데이트: 2026-12-27 15:05 KST
+# v1.0.0 (published) — Version DOI: 10.5281/zenodo.25677122 — Concept DOI (all versions): 10.5281/zenodo.25677121 — Zenodo record (v1.0.0): https://zenodo.org/records/25677122 — GitHub: https://github.com/jacobach5025-blip/minirnap269-sigma-audit — Release v1.0.0 (id 499214689): https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.0.0
 doi: "10.5281/zenodo.25677122"
 url: "https://github.com/jacobach5025-blip/minirnap269-sigma-audit"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25677122"
-    description: "Version DOI of v1.0.0 (this version; Zenodo record 25677122, resource type Preprint)"
+    description: "Version DOI of v1.0.0 (published; Zenodo record 25677122, resource type Preprint). v1.1.0 (this local build) has no DOI yet — local build pending release."
   - type: doi
     value: "10.5281/zenodo.25677121"
-    description: "Concept DOI (all versions; resolves to the latest version, v1.0.0)"
+    description: "Concept DOI (all versions; resolves to the latest published Zenodo version, currently v1.0.0)"
   - type: url
     value: "https://zenodo.org/records/25677122"
     description: "Zenodo record (v1.0.0; Preprint)"
   - type: url
     value: "https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.0.0"
-    description: "GitHub Release v1.0.0 (id 499214689)"
+    description: "GitHub Release v1.0.0 (id 499214689; published)"
   - type: url
     value: "https://github.com/jacobach5025-blip/minirnap269-sigma-audit"
     description: "GitHub repository"

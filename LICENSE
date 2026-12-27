@@ -22,9 +22,10 @@ SOFTWARE.
 
 Note: this licence applies to the code in this repository (scripts/). Derived
 data, tables, figures and the manuscript are released under CC BY 4.0
-(LICENSE-DATA), 업데이트 2026-12-27 14:22 KST. Source data remain subject to
+(LICENSE-DATA), 업데이트 2026-12-27 15:05 KST (v1.1.0). Source data remain subject to
 the terms of their original providers; see NOTICE.md. AlphaFold Server output
-(the one completed job: miniRNAP269_sigma, seed 269002, chain A mini-RNAP
-1,001 aa + chain B ECF sigma OGG51547.1 199 aa, 5 models) is not relicensed
+(the four completed jobs: miniRNAP269_sigma seed 269002, miniRNAP269_sigma_scrambled
+seed 269009, miniRNAP269_sigma_DNA_RNA4 seed 269003, miniRNAP_269_A0A1F6CQV8_monomer
+seed 269001; 5 models each, 20 models total) is not relicensed
 here and remains subject to the AlphaFold Server Output Terms of Use
 (terms_of_use.md).

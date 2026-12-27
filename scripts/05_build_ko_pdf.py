@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# 업데이트: 2026-12-27 15:05 KST · v1.1.0 (local build pending release)
 """2026 #269 mini-RNAP + ECF σ 독립 감사 국문 프리프린트 PDF 빌더 (ReportLab).
 
 산출물:
@@ -18,9 +19,11 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 CondPageBreak, Table, TableStyle, Image, KeepTogether, Flowable,
                                 NextPageTemplate)
 
-UPDATE_TS = os.environ.get("MINIRNAP269_UPDATE_TS") or "2026-12-27 14:22 KST"
-VERSION = "v1.0.0"
+UPDATE_TS = os.environ.get("MINIRNAP269_UPDATE_TS") or "2026-12-27 15:05 KST"
+VERSION = "v1.1.0"
 DATADATE = "2026-12-27"
+DOI_V100 = "10.5281/zenodo.25677122"
+DOI_CONCEPT = "10.5281/zenodo.25677121"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
@@ -248,7 +251,7 @@ def callout(title, text, accent=GOLD, bg=HexColor("#F4F7FA")):
 
 TITLE_KO = "Claude Conjecture #269 독립 컴퓨테이션 감사 — β/β′ 융합 mini-RNAP + ECF σ"
 SUBTITLE_KO = ("β/β′ 융합 소형 RNA 중합효소 × ECF σ OGG51547.1 · 5/5 locus synteny · GAAC-N16-GTGTC 4/4 vs 0/128 · "
-               "AF3 복합체 5모델(1,200 aa) · 선행 감사 0팀(검색된 공개 인덱스 범위)")
+               "AF3 4작업 20모델(복합체 269002 · 셔플 σ 269009 · 5체 269003 · 단독 269001) · 선행 감사 0팀(검색된 공개 인덱스 범위)")
 
 
 def draw_cover(c, doc):
@@ -274,7 +277,7 @@ def draw_cover(c, doc):
     c.setFillColor(white)
     c.setFont("NotoSansKR-Bold", 6.9)
     c.drawCentredString(LM + 4 + 250, H - 119.5,
-                        "CLAUDE CONJECTURE #269  ·  β/β′ FUSED mini-RNAP + ECF σ  ·  5/5 LOCI  ·  4/4 vs 0/128 MOTIF  ·  AF3 5 MODELS")
+                        "CLAUDE CONJECTURE #269  ·  β/β′ FUSED mini-RNAP + ECF σ  ·  5/5 LOCI  ·  4/4 vs 0/128 MOTIF  ·  AF3 4 JOBS · 20 MODELS")
 
     c.setFillColor(NAVY)
     c.setFont("NotoSerifKR-Black", 22.8)
@@ -285,15 +288,15 @@ def draw_cover(c, doc):
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR-Medium", 7.3)
     c.drawString(LM + 4, H - 286,
-                 "5/5 locus synteny · GAAC-N16-GTGTC 4/4 vs 0/128 · 활성부위 12/12 NADFDGD · TM 0.929 · AF3 복합체 5모델(seed 269002, 1,200 aa)")
+                 "5/5 locus synteny · GAAC-N16-GTGTC 4/4 vs 0/128 · 활성부위 12/12 NADFDGD · TM 0.929 · AF3 4작업 20모델 (269002·269009·269003·269001)")
     c.setFillColor(TERRA_DARK)
     c.setFont("NotoSansKR-Medium", 7.2)
     c.drawString(LM + 4, H - 303,
-                 "— “AF3는 짝 σ를 NADFDGD 촉매 루프 가장자리와 R565(R278 등가)에 붙였지만, σ 사슬 pTM 0.47–0.48 · 음성 대조 없음 · 습식 검증 없음”")
+                 "— “AF3는 σ를 NADFDGD 루프 가장자리·R565에 붙였지만, 셔플 σ 대조에서 계면 소멸(ipTM 0.21–0.23) · 5체 DNA 도킹 실패 · 습식 없음”")
     c.setFillColor(MUTED)
     c.setFont("NotoSansKR", 6.7)
     c.drawString(LM + 4, H - 320,
-                 "AF3 1잡(5모델, seed 269002) · GenBank MFKF01000180.1(11,035 bp) · 게놈 4종(NCBI Datasets) · AlphaFold DB AF-A0A1F6CQV8-F1 v6 · PDB 6ALH · UniProt/UniParc")
+                 "AF3 4작업 20모델(269002·269009·269003·269001) · GenBank MFKF01000180.1(11,035 bp) · 게놈 4종 · AFDB AF-A0A1F6CQV8-F1 v6 · PDB 6ALH · UniProt/UniParc")
     c.setFillColor(GOLD)
     c.rect(LM + 4, H - 338, 54, 2.4, fill=1, stroke=0)
 
@@ -307,10 +310,10 @@ def draw_cover(c, doc):
     c.setLineWidth(0.7)
     c.roundRect(px, py, pw, ph, 3, fill=1, stroke=1)
     stats = [
-        ("σ 복구 OGG51547.1", "199 aa", "MFKF01000180.1 10,239–10,838(−)\nmini-RNAP와 1 nt 간격 · motif −45", NAVY),
-        ("synteny · motif", "5/5 · 4/4", "132 ECF σ 중 strict motif 4개 = 짝 σ\n다른 σ 0/128 · variant 0", GREEN),
+        ("σ 복구 · synteny", "5/5 · 4/4", "132 ECF σ 중 strict motif 4개 = 짝 σ\n다른 σ 0/128 · σ OGG51547.1 199 aa", GREEN),
         ("AF3 복합체 (5모델)", "ipTM 0.74–0.75", "PAE min 2.2–2.3 Å (B49–A578)\n코어 53+38 잔기 · 80 쌍 · 염교 19–38", TEAL),
-        ("자기반증", "σ pTM 0.47–0.48", "σ pLDDT 65.2–66.7 · 접촉쌍 PAE 평균 14–17 Å\n음성 대조·DNA/RNA·습식 미실행", TERRA),
+        ("셔플 σ 대조 (5모델)", "ipTM 0.21–0.23", "PAE min 17.5–18.5 Å · σ pLDDT 28.2–29.6\n그런데 접촉 127–199쌍 · 염교 30–47", TERRA),
+        ("5체 · 단독 (10모델)", "A–E 0.84–0.89", "RNA 0.84–0.89 · loop→RNA 1.4–1.9 Å\nDNA pLDDT 28.9–33.0 · 단독 pTM 0.92", NAVY),
     ]
     colw = pw / 4.0
     for i, (nm, val, sub, col) in enumerate(stats):
@@ -351,9 +354,9 @@ def draw_cover(c, doc):
     c.roundRect(vx, vy, vw, vh, 2, fill=1, stroke=1)
     verdicts = [
         ("5/5 synteny · motif", "지지", "σ 바로 위 · GAAC-N16-GTGTC 4/4 vs 0/128", GREEN),
-        ("활성부위 · fold", "재현", "12/12 NADFDGD · TM 0.929(근사, gap 민감)", GOLD_DARK),
-        ("AF3 복합체", "부분적 지지", "ipTM 0.74–0.75 · 루프 가림 ≤3.2 %", TEAL),
-        ("기능(전사·결합)", "미검증", "음성 대조·DNA/RNA·in vitro 없음", RED_DARK),
+        ("활성부위 · fold", "재현", "12/12 NADFDGD · TM 0.929 · pTM 0.92", GOLD_DARK),
+        ("AF3 복합체 · 대조", "부분적 지지", "ipTM 0.74–0.75 → 셔플 σ 0.21–0.23", TEAL),
+        ("기능(전사·결합)", "미검증", "5체 DNA 미도킹 · 접힌 비짝 σ 대조 없음", RED_DARK),
     ]
     vw4 = vw / 4.0
     for i, (h, deg, verdict, col) in enumerate(verdicts):
@@ -393,17 +396,17 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, 106, "문서 성격 · 자원 유형")
     c.setFillColor(NAVY)
     c.setFont("NotoSansKR-Medium", 7.3)
-    c.drawString(LM + 4, 89, "로컬 프리프린트 패키지(Preprint, 미투고 · DOI 미할당) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · 작성: 길보다(@gilboda1), Ph.D. · 의료 조언 아님")
+    c.drawString(LM + 4, 89, "프리프린트(Preprint) · v1.0.0 공개 DOI 10.5281/zenodo.25677122 · v1.1.0 로컬 빌드 pending release · 작성: 길보다(@gilboda1), Ph.D.")
     c.setFillColor(GOLD_DARK)
     c.setFont("NotoSansKR-Bold", 6.1)
     c.drawString(LM + 4, 72,
-                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색된 공개 인덱스 범위) · 로컬 패키지(미투고)")
+                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  v1.0.0 DOI 10.5281/zenodo.25677122  ·  v1.1.0 local build pending release")
     c.setStrokeColor(RULE_LIGHT)
     c.line(LM + 4, 56, W - LM, 56)
     c.setFillColor(LIGHT)
     c.setFont("NotoSansKR", 6.0)
     c.drawString(LM + 4, 40,
-                 "모든 수치는 scripts/00_verify_phase1_audit.py · scripts/01_analyze_af3_5models.py로 재현 · AF3 출력은 Output Terms 적용 (좌표·PAE 행렬 재배포 없음)")
+                 "모든 수치는 scripts/00 · 01 · 06 · 08로 재현 · AF3 출력은 Output Terms 적용 (좌표·PAE 행렬 재배포 없음)")
     c.drawRightString(W - LM, 40, "2026 © 길보다")
     c.restoreState()
 
@@ -414,7 +417,7 @@ def _header_footer(c, doc):
     c.saveState()
     c.setFillColor(MUTED)
     c.setFont("NotoSansKR", 6.7)
-    c.drawString(LM, H - 46, "Claude Conjecture #269 독립 감사 — β/β′ 융합 mini-RNAP + ECF σ OGG51547.1 · AF3 복합체 5모델")
+    c.drawString(LM, H - 46, "Claude Conjecture #269 독립 감사 — β/β′ 융합 mini-RNAP + ECF σ OGG51547.1 · AF3 4작업 20모델")
     c.drawRightString(W - RM, H - 46, f"PREPRINT · 업데이트 {UPDATE_TS}")
     c.setStrokeColor(RULE_LIGHT)
     c.setLineWidth(0.6)
@@ -423,7 +426,7 @@ def _header_footer(c, doc):
     c.setFillColor(LIGHT)
     c.setFont("NotoSansKR", 6.0)
     c.drawString(LM, 33,
-                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  로컬 패키지(미투고 · DOI 미할당)  ·  AF3 Terms 적용  ·  의료 조언 아님")
+                 f"업데이트: {UPDATE_TS} · {VERSION} · ORCID 0009-0007-7658-6561 · v1.0.0 DOI 10.5281/zenodo.25677122 · v1.1.0 local build pending release · AF3 Terms")
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR-Bold", 7.7)
     c.drawRightString(W - RM, 32.5, f"{doc.page:02d}")
@@ -471,7 +474,8 @@ def build_story():
         "게놈 4종(NCBI Datasets: GCF_003574315.2 · GCA_021371935.1 · GCA_039679645.1 · GCA_057547955.1)의 synteny 및 ECF 크기 σ(140–320 aa) 전체의 모티프 특이성 스캔; "
         "활성부위 매핑; PDB 6ALH 대비 자체 multi-start 구조정렬; ±20 kb 이동성 유전자 스캔; 선행 감사 원장. "
         "<i>Phase 2(AlphaFold Server, AF3):</i> 작업 1건 × 모델 5개 — <code>miniRNAP269_sigma</code>, seed <code>269002</code>, 사슬 A = mini-RNAP(A0A1F6CQV8 / OGG51546.1, 1,001 aa) + "
-        "사슬 B = 이 감사에서 복구한 짝 ECF σ(OGG51547.1, 199 aa) = <b>1,200 aa</b>. ipTM·pTM·사슬 pTM·교차 PAE·pLDDT·계면 접촉·촉매 부위 기하·SASA·모델 간 Kabsch Cα RMSD·AF3 템플릿을 원시 출력에서 Python으로 재계산했다.", "abstract"))
+        "사슬 B = 이 감사에서 복구한 짝 ECF σ(OGG51547.1, 199 aa) = <b>1,200 aa</b>. ipTM·pTM·사슬 pTM·교차 PAE·pLDDT·계면 접촉·촉매 부위 기하·SASA·모델 간 Kabsch Cα RMSD·AF3 템플릿을 원시 출력에서 Python으로 재계산했다. "
+        "<b>v1.1.0에서는 AF3 3작업을 추가해 총 4작업 20모델로 확장했다</b>: ② 셔플 σ 대조(seed 269009), ③ 5체 홀로효소 시도(seed 269003; +50 bp promoter dsDNA + CAUA RNA), ④ 단독 mini-RNAP(seed 269001). 같은 정의로 재계산하고, 사슬 간 중원자 겹침(<2.0 Å)과 동일 관례 pLDDT 비교를 추가했다.", "abstract"))
     st.append(P(
         "<b>결과.</b> (1) <b>carrier σ 복구</b> — 같은 scaffold에서 <b>OGG51547.1</b>(A3F84_11335, 199 aa, 같은 − 가닥), mini-RNAP CDS(A3F84_11330 = OGG51546.1 = A0A1F6CQV8, 1,001 aa)와 <b>1 nt 간격</b>(10,238), "
         "σ 시작코돈 기준 <b>−45..−21</b>에 <code>GAACCTTTGTCTCTCCGCCGGTGTC</code>. UniProt A0A1F6CQV8은 <b>DELETED</b>(UniParc UPI0008C55A8F)이며 GenBank OGG51546.1로 복구된다. "
@@ -491,35 +495,45 @@ def build_story():
         "<b>결론.</b> #269의 독립 검증 가능한 핵심은 재현된다: 5/5 좌석 짝, 강하게 특이적인 모티프(4/4 vs 0/128), 12/12 촉매 부위, β/β′-유사 fold(TM 0.93). "
         "새 AF3 복합체는 짝 σ를 양전하·염기성 표면 패치에 얹어 <code>NADFDGD</code> 루프 가장자리와 보존된 R278 등가 R565에 닿게 하지만, "
         "σ fold 자체의 신뢰도가 낮고(사슬 pTM 0.47–0.48, pLDDT 65–67) σ 사슬은 템플릿 기반이며, 계면은 한 패치(PAE 최소 2.2–2.3 Å)만 확실하고(전체 교차 PAE 중앙 ~16 Å), "
-        "<b>음성 대조(비짝·스크램블 σ), 프로모터 DNA/RNA 복합체, 습식 실험은 하지 않았다</b>. 따라서 이 복합체는 <b>가설 생성용 구조 관찰</b>이며 전사·σ 결합·촉매의 증거가 아니다. "
+        "<b>v1.0.0에서는 음성 대조·프로모터 DNA/RNA 복합체·습식 실험이 없었다</b>. 따라서 이 복합체는 <b>가설 생성용 구조 관찰</b>이며 전사·σ 결합·촉매의 증거가 아니다. "
         "원문의 대규모 통계(241종·2,072 homolog·dN/dS·접촉 순위 백분위)는 <b>재현하지 못했다 [미확인]</b>.", "abstract"))
+    st.append(P(
+        "<b>v1.1.0 추가 결과(총 4작업·20모델).</b> "
+        "(9) <b>셔플 σ 음성 대조</b>(seed 269009, 5모델; 서열 스크램블 σ, M1 고정, 아미노산 조성 100 % 동일·동일성 7.0 %): ipTM <b>0.21–0.23</b>, σ 사슬 pTM <b>0.17–0.18</b>, 교차 PAE 최소 <b>17.50–18.50 Å</b>, σ pLDDT <b>28.20–29.59</b>(all-atom; Cα 31.07–32.68; ≥70 0 %), contact probability 최대 0.18(≥0.5 쌍 0). 계면은 사라진다. 그러나 무질서한 σ 사슬은 여전히 A 84–108 / B 52–74 접촉 잔기, <b>127–199 잔기 쌍</b>, <b>30–47 염교</b>(진짜 σ 19–38보다 많음), NADFDGD 루프 2.26–2.96 Å(진짜 σ 2.76–3.40 Å)을 낸다 — 단순 거리·접촉 수만으로 결합을 판정하면 착시가 생긴다. 조성·전하 무작위 들러붙기는 기각되지만, 셔플 σ는 펼쳐져 있어 <b>접힌 비짝 ECF σ 대조는 아니다</b>. "
+        "(10) <b>5체 홀로효소 시도</b>(seed 269003, 5모델; + promoter dsDNA 50 bp×2 + CAUA RNA): RNA↔mini-RNAP pair_iptm <b>A–E 0.84–0.89</b>, E→A PAE 최소 <b>2.80–4.80 Å</b>, RNA가 촉매 루프(710–716)·R677·D712/D714/D716에 접촉 — 그러나 loop→RNA <b>1.39–1.94 Å</b> 원자 겹침. 50 bp promoter DNA는 무질서(pLDDT <b>28.9–33.0</b>), σ–DNA pair_iptm <b>0.07–0.10</b>, B→C PAE 최소 <b>18.3–21.0 Å</b>로 도킹 실패, σ 계면도 약화(pair_iptm A–B 0.31–0.71). has_clash는 5/5가 0.0인데 사슬 간 중원자 쌍 <2.0 Å이 존재(B–D 5–23, A–C 0–48, B–C 1–9, A–E 1–8). "
+        "(11) <b>단독 mini-RNAP</b>(seed 269001, 5모델): pTM <b>0.92</b>(5/5), has_clash 0.0, 전장 평균 pLDDT <b>90.52–90.93(all-atom) / 93.74–94.11(Cα)</b>, NADFDGD 루프 all-atom 평균 <b>90.45–91.40</b>, R565 all-atom 평균 <b>78.88–79.20</b>(Cα 93.17–93.47). 단독 fold는 복합체 A 사슬과 Cα RMSD <b>0.93–1.89 Å</b>로 일치. 같은 관례 비교로 단독 pLDDT가 복합체 A보다 Cα 1.9–2.5 / all-atom 2.6–3.3 높고, 셔플 σ 복합체 A보다 Cα 3.9–4.6 / all-atom 4.6–5.4 높다.", "abstract"))
     st.append(Spacer(1, 2))
     st.append(P("<b>키워드:</b> Claude Conjecture #269 · mini-RNAP · β/β′ 융합 · ECF σ · OGG51547.1 · OGG51546.1 · A0A1F6CQV8 · "
-                "GAAC-N16-GTGTC · synteny · AlphaFold Server · AF3 · 계면 · PAE · NADFDGD · 활성부위", "kw"))
+                "GAAC-N16-GTGTC · synteny · AlphaFold Server · AF3 · 계면 · PAE · NADFDGD · 활성부위 · 셔플 σ 음성 대조 · 5체 홀로효소 · 단독 단량체", "kw"))
     st.append(Spacer(1, 8))
 
     docinfo = [
         ["항목", "값"],
-        ["제목", "Claude Conjecture #269 독립 컴퓨테이션 감사 — β/β′ 융합 mini-RNAP + ECF σ OGG51547.1: 5/5 synteny, 모티프 특이성 4/4 vs 0/128, GenBank σ 복구, AF3 복합체 5모델"],
+        ["제목", "Claude Conjecture #269 독립 컴퓨테이션 감사 — β/β′ 융합 mini-RNAP + ECF σ OGG51547.1: 5/5 synteny, 모티프 특이성 4/4 vs 0/128, GenBank σ 복구, AF3 4작업 20모델(복합체 · 셔플 σ 대조 · 5체 홀로효소 시도 · 단독)"],
         ["저자 · ORCID", "길보다 (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561"],
-        ["버전 · 자원 유형", f"{VERSION} · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음"],
-        ["상태", "로컬 preprint 패키지(미투고 · DOI 미할당) · 공개 GitHub push/Zenodo 없음"],
+        ["버전 · 자원 유형", f"{VERSION} (로컬 빌드 pending release) · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음"],
+        ["상태", "v1.0.0 공개 프리프린트: GitHub Release v1.0.0 · Zenodo record 25677122 (Version DOI <b>10.5281/zenodo.25677122</b>; Concept DOI 10.5281/zenodo.25677121). <b>v1.1.0: 로컬 빌드 pending release (push 없음, 새 DOI 없음)</b>."],
         ["<b>업데이트</b>", f"<b>업데이트: {UPDATE_TS}</b>"],
-        ["데이터 기준일", "2026-12-27 (KST): GenBank MFKF01000180.1 · NCBI Datasets 게놈 4종 · AlphaFold DB AF-A0A1F6CQV8-F1 v6 · PDB 6ALH · UniProt/UniParc · AF3 1잡(5모델, seed 269002)"],
-        ["AF3 입력", "실행 1건: mini-RNAP(A0A1F6CQV8/OGG51546.1, 1,001 aa) + ECF σ(OGG51547.1, 199 aa), 1,200 aa (seed 269002). 미실행: 단독(269001), σ+promoter DNA/RNA(269003), 음성 대조"],
+        ["데이터 기준일", "2026-12-27 (KST): GenBank MFKF01000180.1 · NCBI Datasets 게놈 4종 · AlphaFold DB AF-A0A1F6CQV8-F1 v6 · PDB 6ALH · UniProt/UniParc · AF3 4작업 20모델(시드 269002 · 269009 · 269003 · 269001)"],
+        ["AF3 입력", "실행 완료 4건 × 5모델: ① 복합체 mini-RNAP(A0A1F6CQV8/OGG51546.1, 1,001 aa) + ECF σ(OGG51547.1, 199 aa), 1,200 aa (269002) ② 셔플 σ 대조(269009) ③ 5체: + promoter dsDNA 50 bp×2 + CAUA RNA, 1,304 (269003) ④ 단독 mini-RNAP 1,001 aa (269001). 남은 대조: 접힌 비짝 ECF σ"],
         ["라이선스", "코드 MIT · 문서·표·그림 CC BY 4.0 · AF3 파생 데이터는 AlphaFold Server Output Terms of Use"],
-        ["정직성 고지", "검색된 공개 인덱스에서 #269 선행 감사 0팀(우선권 주장 아님, X 미검색). 원문 대규모 통계 10여 건 [미확인]. 음성 대조·DNA/RNA·in vitro 미실행. σ 사슬 pTM 0.47–0.48."],
+        ["정직성 고지", "검색된 공개 인덱스에서 #269 선행 감사 0팀(우선권 주장 아님, X 미검색). 원문 대규모 통계 10여 건 [미확인]. 셔플 σ는 무질서(펼쳐짐) → 접힌 비짝 ECF σ 대조 미실행. 5체 DNA는 미도킹·clash. in vitro 없음."],
     ]
     st.append(table_block(1, "문서 정보", make_table(docinfo, [82, 421], font_size=6.8, leading=9.0)))
 
     verhist = [
         ["버전", "작성일 · 업데이트", "내용"],
-        ["<b>v1.0.0</b>", f"2026-12-27<br/><b>업데이트: {UPDATE_TS}</b>",
-         "초판(로컬 전용 패키지, <code>publish/minirnap269-sigma-audit/</code>; 미투고 · DOI 미할당). Phase 1 재검증(carrier σ OGG51547.1 복구; 5/5 synteny; 4/4 vs 0/128 모티프; "
+        ["<b>v1.0.0</b>", "2026-12-27<br/>공개 프리프린트",
+         "초판 — 공개 GitHub Release v1.0.0 · Zenodo record 25677122 (v1.0.0 Version DOI <b>10.5281/zenodo.25677122</b>; Concept DOI 10.5281/zenodo.25677121). Phase 1 재검증(carrier σ OGG51547.1 복구; 5/5 synteny; 4/4 vs 0/128 모티프; "
          "활성부위 12/12; TM 0.929), AF3 복합체 1잡·5모델 원시 출력 전수 재계산(<code>scripts/01_analyze_af3_5models.py</code> → <code>results/af3_5model_table.csv/.json</code>, "
          "<code>af3_summary.json</code>, <code>template_hits.json</code>, <code>verified_numbers.json</code>), 그림 1–3(300 dpi PNG+PDF), 모델별 표(부록 A1), 주장별 판정(부록 B1)."],
+        ["<b>v1.1.0</b>", f"2026-12-27<br/><b>업데이트: {UPDATE_TS}</b>",
+         "<b>로컬 빌드 pending release</b>(새 DOI 없음). AF3 4작업 20모델 완결: ① 셔플 σ 음성 대조(seed 269009, 5모델; ipTM 0.21–0.23, PAE 최소 17.50–18.50 Å) "
+         "② 5체 홀로효소 시도(seed 269003, 5모델; RNA pair_iptm A–E 0.84–0.89, loop→RNA 1.39–1.94 Å, DNA pLDDT 28.9–33.0, σ–DNA pair_iptm 0.07–0.10) "
+         "③ 단독 mini-RNAP(seed 269001, 5모델; pTM 0.92, Cα pLDDT 93.74–94.11, all-atom 90.52–90.93). 그림 4–6 신규(300 dpi PNG+PDF), "
+         "<code>scripts/06_analyze_af3_v11_scrambled_5body.py</code> · <code>08_analyze_af3_v11_monomer.py</code>, 부록 C–F."],
         ["—", f"<b>{UPDATE_TS}</b>",
-         "문서 최종 업데이트 시각 — 표지·문서정보표(표 1)·모든 페이지 머리글/꼬리글·본 버전 이력에 동일 기재. ORCID 0009-0007-7658-6561; AF3 1잡(5모델) 실행 명시."],
+         "문서 최종 업데이트 시각 — 표지·문서정보표(표 1)·모든 페이지 머리글/꼬리글·본 버전 이력에 동일 기재. ORCID 0009-0007-7658-6561; AF3 4작업(5모델씩, 총 20모델) 실행 명시."],
     ]
     st.append(table_block(2, "버전 이력", make_table(verhist, [40, 102, 361], font_size=6.8, leading=9.0)))
 
@@ -592,7 +606,20 @@ def build_story():
         ["AF3 템플릿 hit", "<code>templates/*_query_to_hit.json</code>: 정렬 잔기 수·질의 범위·템플릿 범위; 템플릿 CIF에서 PDB id·설명 파싱"],
     ]
     st.append(table_block(5, "AF3 5모델 전수 재계산 정의", make_table(t_metrics, [142, 361], font_size=6.5, leading=8.7)))
-    st.append(P("<b>이 버전에서 실행하지 않은 것:</b> 단독 작업(seed 269001), σ+promoter DNA/RNA 작업(seed 269003, <code>inputs/</code>에 준비만 됨), 음성 대조 σ(비짝 ECF σ·스크램블 σ), Mg²⁺ 포함 모델, 분자동역학, 습식 실험.", "body"))
+    st.append(P("<b>v1.0.0에서 실행하지 않았고 v1.1.0에서 추가한 것:</b> 단독 작업(seed 269001), 5체 DNA/RNA 작업(seed 269003), 셔플 σ 음성 대조(seed 269009) — 3작업 15모델을 더해 <b>총 4작업 20모델</b>.", "body"))
+    st.append(Paragraph("2.3 v1.1.0 — 추가 AF3 3작업 (셔플 σ 대조 · 5체 홀로효소 · 단독)", S["h3"]))
+    t_v11jobs = [
+        ["작업 이름 (seed)", "사슬", "모델", "목적"],
+        ["<code>miniRNAP269_sigma</code> (269002) — v1.0.0", "A mini-RNAP 1,001 aa + B σ OGG51547.1 199 aa (1,200 aa)", "5", "주 복합체"],
+        ["<code>miniRNAP269_sigma_scrambled</code> (269009) — 신규", "A mini-RNAP + B <b>서열 셔플 σ</b> 199 aa (M1 고정; 조성 100 % 동일; 동일성 7.0 %)", "5", "음성 대조"],
+        ["<code>miniRNAP269_sigma_DNA_RNA4</code> (269003) — 신규", "A mini-RNAP + B σ + <b>C/D promoter dsDNA 50 bp×2</b> (C = <code>AGAAAAAAATGAACCTTTGTCTCTCCGCCGGTGTCCTGGGGCATAGAGGG</code>, GAAC-N16-GTGTC @ C11–35) + <b>E RNA <code>CAUA</code></b> (1,304)", "5", "5체 홀로효소 시도"],
+        ["<code>miniRNAP_269_A0A1F6CQV8_monomer</code> (269001) — 신규", "A mini-RNAP 단독(1,001 aa; 7,761 중원자)", "5", "단독 fold 기준"],
+    ]
+    st.append(table_block("5a", "v1.1.0 AF3 작업 4건 × 5모델 = 20모델 (모두 제출 *job_request.json과 이름·seed·서열 일치 확인)",
+                          make_table(t_v11jobs, [98, 262, 24, 79], font_size=6.2, leading=8.4)))
+    st.append(P(
+        "<b>v1.1.0 추가 지표.</b> ① <b>all-atom 평균 pLDDT</b>(mmCIF B의 중원자 전체 평균; 단백질 사슬은 Cα 평균도) ② <b>심각한 겹침</b>: 사슬 간 중원자 쌍 <2.0 Å(및 <1.0 Å) ③ 5체 쌍별 지표(모든 사슬 쌍의 최소 중원자 거리·≤4.5 Å 쌍 수·잔기 쌍·PAE 최소 양방향·summary pair_iptm/pair_pae_min), 사슬별 pTM·pLDDT, C/D/E 서열 되읽기와 C–D 염기쌍, 촉매 기하(루프 710–716·D712/D714/D716/R677/R936 ↔ RNA/DNA) ④ 모델 간 Kabsch RMSD(1,304 Cα/C1′·A·B·C+D·E) ⑤ 단독: pTM(=사슬 pTM; 단일 사슬은 ipTM null)·Cα/all-atom pLDDT·루프/R565 pLDDT·PAE 중앙·잔기별 Cα 프로필·복합체/셔플 복합체 A 사슬 대비 RMSD. "
+        "<b>남은 것(미실행):</b> 접힌 비짝 ECF σ 대조(같은 게놈의 다른 σ 128개 중 하나), 전하 역전 접힌 σ, Mg²⁺ 포함 모델, 분자동역학, 습식 실험.", "body"))
 
     # ================= Ⅲ. 결과 =================
     st.extend(h1("Ⅲ", "결과"))
@@ -724,7 +751,112 @@ def build_story():
     st.append(table_block(11, "AF3 템플릿 hit (templates/*_query_to_hit.json)", make_table(t_tpl, [24, 22, 46, 190, 32, 50, 52], font_size=6.4, leading=8.6)))
     st.append(P(
         "• <b>σ 사슬은 ECF σ 구조에 거의 전부 템플릿되었다</b>(4개 hit 각각 199잔기 중 155–189 정렬). 원문 스스로 «AlphaFold가 관련 중합효소 subunit을 기반으로 모델을 세웠을 수 있다»고 적은 한계의 구조적 대응물이다. σ fold(계면 나선 포함)는 템플릿 기반이므로 ECF σ fold와의 일치는 복합체의 독립 증거가 <b>아니다</b>. "
-        "• 사슬 A는 세균 RNAP β subunit(6WVJ, 7MKN; hit당 11–25 %)에 템플릿되었다. mini-RNAP 쪽에 σ–RNAP 복합체 템플릿은 없다 — 계면 자세는 모델이 만든 것이며, 음성 대조 없이는 특이성도 시험되지 않았다(§Ⅳ).", "body"))
+        "• 사슬 A는 세균 RNAP β subunit(6WVJ, 7MKN; hit당 11–25 %)에 템플릿되었다. mini-RNAP 쪽에 σ–RNAP 복합체 템플릿은 없다 — 계면 자세는 모델이 만든 것이며, 음성 대조 없이는 특이성도 시험되지 않았다(§Ⅳ). v1.1.0의 셔플 σ 대조·5체 시도·단독 작업이 다음 절이다.", "body"))
+
+    # ---- 3.3 scrambled sigma
+    st.extend(h2("3.3 v1.1.0 — 셔플 σ 음성 대조 (job miniRNAP269_sigma_scrambled, seed 269009, 5모델; 그림 4A–D)"))
+    st.append(P(
+        "설계: 사슬 A = 같은 mini-RNAP(1,001 aa), 사슬 B = <b>서열을 섞은 OGG51547.1</b>(199 aa; M1 고정; 아미노산 조성 100 % 동일; 서열 동일성 7.0 %, 14/199). 5모델 모두 원시 AF3 출력에서 재계산했다(<code>scripts/06_analyze_af3_v11_scrambled_5body.py</code>).", "body"))
+    t_scr = [
+        ["량", "진짜 σ (seed 269002)", "셔플 σ (seed 269009)"],
+        ["ipTM", "0.74–0.75", "<b>0.21–0.23</b>"],
+        ["pTM", "0.84–0.85", "0.78"],
+        ["사슬 pTM A / B", "0.90 / 0.47–0.48", "0.88 / <b>0.17–0.18</b>"],
+        ["교차 PAE 최소 B→A (Å)", "2.20–2.30", "<b>17.50–18.50</b> (summary 17.46–18.49)"],
+        ["교차 PAE 최소 A→B (Å)", "2.50–2.70", "16.8–19.5"],
+        ["교차 PAE 중앙 A→B (Å)", "15.9–17.1", "25.8–26.9"],
+        ["계면 PAE 평균 (접촉 쌍) (Å)", "14.35–16.78", "24.46–25.77"],
+        ["σ pLDDT Cα 평균", "65.17–66.70", "<b>31.07–32.68</b>"],
+        ["σ pLDDT all-atom 평균", "60.84–62.31", "<b>28.20–29.59</b>"],
+        ["σ 잔기 pLDDT ≥70 비율 (Cα)", "44.7 %", "0 %"],
+        ["접촉 잔기 A / B (≤4.5 Å)", "64–89 / 49–66", "<b>84–108 / 52–74</b>"],
+        ["잔기 쌍", "117–154", "<b>127–199</b>"],
+        ["염교 (≤4.0 Å)", "19–38", "<b>30–47</b>"],
+        ["측쇄 극성 접촉 (≤3.5 Å)", "30–38", "24–58"],
+        ["골격 H-bond", "1–3", "1–3"],
+        ["최소 중원자 / 골격 거리 (Å)", "2.00–2.35 / 2.48–3.12", "1.70–2.00 / 2.52–3.33"],
+        ["5/5 코어 접촉 잔기 A / B", "53 / 38", "31 / 15"],
+        ["contact probability 최대 (≥0.5 쌍)", "0.91 (50)", "<b>0.18 (0)</b>"],
+        ["R565 → σ 최소 (Å)", "3.09–3.29 (σ D47 염교, 5/5)", "2.64 1/5(m0: B177 Asp OD2); 11.09–24.21 4/5"],
+        ["루프 710–716 → σ 최소 (Å)", "2.76–3.40", "<b>2.26–2.96</b>"],
+        ["루프 SASA 710–716 (Å²; 비결합 637.9)", "617.4–631.0", "623.4–636.0"],
+        ["AF3 템플릿, 사슬 B", "ECF σ (6IN7, 1OR7, 5WUQ, 6JCY; 155–189 aa)", "없음 — 무관한 fold (5OYH/6SIR/6AOA 뉴클레오티드 사이클레이스, 2QIO)"],
+        ["모델 간 Cα RMSD: 복합체 / A / B (Å)", "0.90–6.07 / 0.33–0.48 / 1.89–14.44", "5.75–12.60 / 0.37–1.29 / 12.96–23.20"],
+    ]
+    st.append(table_block("11a", "셔플 σ 음성 대조 — 진짜 σ와 같은 지표 비교(5모델)",
+                          make_table(t_scr, [128, 178, 197], font_size=6.1, leading=8.3)))
+    st.append(P(
+        "• <b>셔플 σ는 접히지 않는다.</b> all-atom 평균 pLDDT 28.20–29.59(Cα 평균 31.07–32.68; ≥70 0 %), σ 템플릿도 안 쓰였다(템플릿 hit은 무관한 fold: 뉴클레오티드 사이클레이스·박테리오로돕신/구아닐산 사이클레이스·에노일-ACP 환원효소). "
+        "• <b>계면이 없다.</b> ipTM 0.21–0.23, σ 사슬 pTM 0.17–0.18, B→A PAE 최소 17.50–18.50 Å, 교차 PAE 중앙 25.8–26.9 Å, 계면 PAE 평균 24.46–25.77 Å, contact probability 최대 0.18(≥0.5 쌍 0; 진짜 σ는 50쌍). 5/5 코어는 31(A)+15(B) 잔기(진짜 σ 53+38)로 줄고, 진짜 5/5 코어와의 겹침은 모델당 A 15–29/53이다. "
+        "• <b>거리·접촉 수만 보면 오판한다.</b> 무질서한 σ 사슬이 표면에 늘어져 있기에 원시 접촉 요약은 ‘양성’처럼 보인다: A 84–108 · B 52–74 접촉 잔기, 127–199 잔기 쌍, <b>염교 30–47</b>·측쇄 극성 24–58(염교가 진짜 σ 19–38보다 많다), 게다가 셔플 사슬이 NADFDGD 루프에 <b>2.26–2.96 Å</b>까지 접근한다(진짜 σ는 2.76–3.40 Å; 루프 SASA 623.4–636.0 Å²). 단 하나의 R565 접촉(m0)도 진짜 σ D47이 아닌 무작위 Asp(B177)과의 2.64 Å다 — R565 염교 하나만으로 특이성을 말할 수 없다. "
+        "• <b>이 대조가 기각하는 것과 아닌 것.</b> 아미노산 조성(따라서 알짜 전하)이 100 % 같은데도 AF3는 계면을 더 만들지 않는다(ipTM 0.21–0.23 vs 0.74–0.75; contact probability 0.18 vs 0.91) — v1.0.0 계면을 설명하는 ‘조성/전하 무작위 들러붙기’는 기각된다. 그러나 셔플 σ는 펼쳐져 있어 <b>접힌 비짝 ECF σ(같은 게놈의 다른 σ 128개 중 하나) 대조가 아니며</b>, 그 대조와 전하 역전 접힌 σ 대조는 아직 실행하지 않았다(§Ⅳ.1).", "body"))
+
+    # ---- 3.4 five-body
+    st.extend(h2("3.4 v1.1.0 — 5체 홀로효소 시도 (job miniRNAP269_sigma_DNA_RNA4, seed 269003, 5모델; 그림 4E–F, 그림 5)"))
+    st.append(P(
+        "설계: 사슬 A = mini-RNAP(1,001 aa), B = 짝 σ OGG51547.1(199 aa), <b>C/D = 50 bp promoter dsDNA</b>(C = <code>AGAAAAAAATGAACCTTTGTCTCTCCGCCGGTGTCCTGGGGCATAGAGGG</code>, 모티프 GAAC-N16-GTGTC @ C11–35; D = 상보), <b>E = 4-nt RNA <code>CAUA</code></b> = <b>1,304 잔기</b>. 작업 요청은 <code>inputs/af3_miniRNAP_269_ECFsigma_promoterDNA_RNA.json</code>과 서열이 일치(제출 이름 <code>miniRNAP269_sigma_DNA_RNA4</code>, seed 269003).", "body"))
+    t_fb = [
+        ["량 (5모델, seed 269003)", "값"],
+        ["ipTM / pTM / ranking_score", "0.47–0.68 / 0.77–0.81 / 0.54–0.72"],
+        ["사슬 pTM A / B / C / D / E", "0.89–0.92 / 0.41–0.45 / 0.16–0.19 / 0.16–0.18 / 0.02–0.03"],
+        ["사슬 pLDDT Cα: A / B", "92.72–93.56 / 64.57–67.19"],
+        ["사슬 pLDDT all-atom: C / D / E", "<b>28.86–32.41 / 29.77–32.99</b> / 53.97–69.31"],
+        ["chain_pair_iptm: A–E / A–B / B–C / B–D / C–D", "<b>0.84–0.89</b> / 0.31–0.71 / <b>0.07–0.10</b> / <b>0.07–0.10</b> / 0.24–0.26"],
+        ["raw PAE 최소 E→A / A→E (Å)", "<b>2.80–4.80</b> (summary 2.81–4.76) / 2.40–3.80"],
+        ["raw PAE 최소 B→C / B→D (Å)", "<b>18.3–21.0</b> (summary 18.28–21.05) / 18.4–20.8"],
+        ["raw PAE 최소 A→B / B→A (Å)", "3.6–8.7 / 2.6–9.1 (v1.0.0: 2.5–2.7 / 2.2–2.3)"],
+        ["잔기 쌍 접촉: A–E / A–B / B–C / B–D / A–C / A–D", "19–26 / 43–89 / 13–35 / 13–37 / 0–34 / 5–40"],
+        ["최소 중원자 거리: A–E / A–B / B–C / B–D (Å)", "<b>0.73–1.94</b> / 1.25–2.20 / <b>0.70–1.93</b> / <b>0.52–1.54</b>"],
+        ["중원자 쌍 <2.0 Å: A–E / A–B / B–C / B–D / A–C / A–D / C–E", "1–8 / 0–2 / 1–9 / 5–23 / 0–48 / 4–12 / 0–19"],
+        ["루프 710–716 → RNA E (Å)", "<b>1.39–1.94</b>"],
+        ["D716 / D714 / D712 → RNA (Å)", "1.39–1.94 / 1.91–3.20 / 2.56–3.91"],
+        ["R677 → RNA / R936 → RNA (Å)", "1.21–2.93 / 11.48–14.46"],
+        ["루프 710–716 → DNA C / DNA D (Å)", "7.44–47.50 / 8.80–49.11"],
+        ["RNA 뉴클레오티드별 pLDDT (m0→m4, atom mean)", "69.3 → 54.0 (E1–E4 49.3–70.6)"],
+        ["듀플렉스 C–D WC 유사 쌍", "52–56 (50개 중)"],
+        ["has_clash (summary JSON)", "5/5 0.0 — <b>그런데</b> 위 <2 Å 겹침 존재"],
+        ["모델 간 RMSD: 복합체 1,304 / A / B / C+D / E (Å)", "7.16–24.17 / 0.48–2.11 / 5.18–20.00 / 4.37–20.17 / 0.06–0.24"],
+    ]
+    st.append(table_block("11b", "5체 홀로효소 시도 — 쌍별·촉매 기하 지표(5모델)",
+                          make_table(t_fb, [168, 335], font_size=6.1, leading=8.3)))
+    st.append(P(
+        "• <b>RNA가 촉매 루프 위에 얹힌다(AF3 고신뢰, 그러나 불가능한 기하).</b> RNA↔mini-RNAP pair_iptm <b>0.84–0.89</b>, E→A PAE 최소 <b>2.80–4.80 Å</b>. RNA는 NADFDGD 루프(710–716)와 촉매 잔기 R677·D712·D714·D716에 접촉한다(모델 합집합 A 잔기 148, 161, 185, 187–190, 193, 241, 242, 245, 309, 317, 425, 430, 677–679, 710, 712, 714–717, 946). 그러나 루프→RNA 최소 거리 <b>1.39–1.94 Å</b>(D716–RNA 1.39–1.94; R677–RNA 1.21–2.93 Å) — 원자 겹침이며 화학적으로 타당한 배치가 아니다. "
+        "• <b>promoter DNA는 도킹하지 않는다.</b> 50 bp 듀플렉스는 염기쌍을 이루지만 무질서하다(all-atom pLDDT <b>28.86–32.99</b>; 사슬 pTM 0.16–0.19; C–D pair_iptm 0.24–0.26). σ–DNA는 AF3에서 없다: pair_iptm <b>B–C/B–D 0.07–0.10</b>, B→C raw PAE 최소 <b>18.3–21.0 Å</b>(B→D 18.4–20.8 Å). m0–m1에서 DNA는 루프에서 44.8–49.1 Å 떨어져 있고, m2–m4에서 단백질로 끌려오지만 충돌만 생긴다(A–C 26–34 잔기 쌍·11–48 원자 쌍 <2 Å; B–C 13–35 쌍, B–D 13–37 쌍, 최소 0.70–1.54 Å). "
+        "• <b>DNA/RNA가 들어오면 σ–mini-RNAP 계면이 약해진다.</b> pair_iptm A–B 0.31–0.71(0.74–0.75였음), raw PAE 최소 A→B 3.6–8.7 Å(2.5–2.7 Å였음), 잔기 쌍 접촉 43–89(117–154였음); 루프→σ 29.5–36.3 Å. "
+        "• <b>AF3 has_clash 플래그는 겹침을 놓친다.</b> summary has_clash=0.0(5/5)인데 사슬 간 중원자 쌍 <2.0 Å이 있다(A–E 1–8; B–C 1–9; B–D 5–23; A–C 최대 48; A–D 4–12; C–E 최대 19), 예: 0.73 Å A189 Asn ND2–E1 C P, 0.70 Å B90 Arg NH2–C32 DT OP1, 0.93 Å B66 Gln CB–D27 DA O5′, 1.66 Å D716 OD1–E4 A O3′(m0). 따라서 이 5체 기하는 유효한 홀로효소 모델이 아니며, RNA/DNA 배치를 결합 증거로 쓰면 안 된다.", "body"))
+
+    # ---- 3.5 monomer
+    st.extend(h2("3.5 v1.1.0 — 단독 mini-RNAP (job miniRNAP_269_A0A1F6CQV8_monomer, seed 269001, 5모델; 그림 6)"))
+    st.append(P(
+        "설계: 사슬 A만 = mini-RNAP(A0A1F6CQV8 / OGG51546.1, 1,001 aa; 7,761 중원자), σ 없음. 작업 요청은 <code>inputs/af3_miniRNAP_269_monomer.json</code>과 이름·seed 269001·서열 일치(<code>scripts/08_analyze_af3_v11_monomer.py</code>).", "body"))
+    t_mono = [
+        ["량 (5모델, seed 269001)", "값"],
+        ["pTM (= 사슬 pTM)", "<b>0.92 (5/5)</b>"],
+        ["ipTM", "<code>null</code>(단일 사슬, AF3 관례); chain_pair_iptm 0.92"],
+        ["ranking_score / has_clash / fraction_disordered", "0.92 / <b>0.0 (5/5)</b> / 0.0 (5/5)"],
+        ["전장 pLDDT, Cα 평균", "<b>93.74–94.11</b> (≥90: 84.3–86.5 %; <70: 0.9–1.3 %)"],
+        ["전장 pLDDT, all-atom 평균", "<b>90.52–90.93</b>"],
+        ["NADFDGD 루프 710–716 pLDDT", "all-atom 평균 <b>90.45–91.40</b> (Cα 93.78–94.45)"],
+        ["R565 pLDDT", "all-atom 평균 <b>78.88–79.20</b> (Cα 93.17–93.47)"],
+        ["R677 / R936 Cα pLDDT", "95.70–96.10 / 83.2–85.3"],
+        ["D712 / D714 / D716 Cα pLDDT", "94.36–94.96 / 92.85–93.85 / 93.44–94.04"],
+        ["PAE 중앙 / <5 Å 비율", "4.40–4.60 Å / 54.1–57.1 %"],
+        ["단독 self Cα RMSD (5×5)", "0.35–1.00 Å (평균 0.69)"],
+        ["복합체 A 사슬 self Cα RMSD (5×5)", "0.33–0.48 Å (평균 0.40)"],
+        ["단독 ↔ 복합체 A 사슬 Cα RMSD (5×5)", "<b>0.93–1.89 Å</b> (평균 1.30)"],
+        ["단독 ↔ 셔플 복합체 A 사슬 Cα RMSD (5×5)", "0.70–2.33 Å (평균 1.32)"],
+        ["단독 pLDDT − 복합체 A, Cα / all-atom", "<b>+1.9 ~ +2.5 / +2.6 ~ +3.3</b> (동일 관례)"],
+        ["단독 pLDDT − 셔플 복합체 A, Cα / all-atom", "<b>+3.9 ~ +4.6 / +4.6 ~ +5.4</b> (동일 관례)"],
+        ["잔기별 ΔpLDDT (복합체 − 단독), Cα", "평균 −2.26; 149 잔기 < −5; 6 잔기 > +5"],
+        ["AF3 템플릿, 사슬 A", "6WVJ ×2, 7MKN ×2 (RNAP β; 복합체 A 사슬과 동일)"],
+    ]
+    st.append(table_block("11c", "단독 mini-RNAP — σ 없는 fold 기준(5모델)",
+                          make_table(t_mono, [168, 335], font_size=6.1, leading=8.3)))
+    st.append(P(
+        "• <b>단독은 잘 접혀 있다.</b> pTM 0.92(5/5), has_clash 0.0(5/5), Cα pLDDT 93.74–94.11(잔기 ≥90: 84–87 %), all-atom 평균 90.52–90.93; PAE 중앙 4.4–4.6 Å(전체 쌍의 54–57 % <5 Å). NADFDGD 루프(710–716)와 R565는 국소적으로 고신뢰(루프 all-atom 평균 90.45–91.40; R565 all-atom 평균 78.88–79.20, Cα 93.17–93.47). "
+        "• <b>σ가 결합해도 fold는 바뀌지 않는다.</b> 단독 Cα 골격은 복합체 A 사슬과 <b>0.93–1.89 Å</b>(5×5 쌍 평균 1.30; 단독 self 0.35–1.00 Å, 복합체 A self 0.33–0.48 Å), 셔플 복합체 A 사슬과 0.70–2.33 Å. σ는 미리 접힌 mini-RNAP fold 위에 얹힌다. "
+        "• <b>복합체 형성 시 작은 pLDDT 이동(동일 관례).</b> 단독은 복합체 A보다 Cα 1.9–2.5 / all-atom 2.6–3.3 pLDDT 단위 높고, 셔플 복합체 A보다 Cα 3.9–4.6 / all-atom 4.6–5.4 높다. 잔기별 ΔpLDDT(복합체 − 단독) 평균 −2.26(149 잔기 < −5; 6 잔기 > +5) — 적당한 계면과 셔플 사슬의 표면 접촉에 맞고, 큰 fold 변화는 아니다. "
+        "• <b>한계:</b> 단일 사슬 pTM은 계면 신뢰도가 아니며 σ 결합을 말하지 않는다; 단독 작업은 복합체와 같은 템플릿(6WVJ, 7MKN)을 쓴다; σ-없는 상태도 예측 구조이며 측정된 구조가 아니다.", "body"))
 
     # ---- figures
     st.append(PageBreak())
@@ -738,17 +870,29 @@ def build_story():
     st.append(Spacer(1, 4))
     st.append(figure_block(3, "fig3_locus_synteny_and_motif_specificity.png",
                            "5 locus synteny(5/5), 프로모터 모티프 GAAC-N16-GTGTC 5종 정렬, 모티프 특이성(짝 σ 4/4 vs 다른 σ 0/128), carrier scaffold MFKF01000180.1의 σ(OGG51547.1) 복구."))
+    st.append(Spacer(1, 4))
+    st.append(figure_block(4, "fig4_scrambled_sigma_vs_real_5body.png",
+                           "v1.1.0 셔플 σ 음성 대조 vs 진짜 σ, 그리고 5체 쌍별 신뢰도. (A) ipTM·사슬 pTM, (B) 교차 PAE·계면 PAE 평균, (C) σ pLDDT(Cα·all-atom), "
+                           "(D) 접촉 수(진짜 vs 셔플), (E) 5체 chain_pair_ipTM 히트맵, (F) 5체 raw PAE 최소 히트맵."))
+    st.append(Spacer(1, 4))
+    st.append(figure_block(5, "fig5_fivebody_holoenzyme.png",
+                           "v1.1.0 5체 홀로효소 시도. (A) 사슬별 pTM, (B) 사슬별 pLDDT(DNA ~29–33), (C) 사슬 쌍 최소 중원자 거리, (D) 충돌 원자 쌍 <2 Å, "
+                           "(E) 촉매 루프→RNA 거리(1.39–1.94 Å), (F) RNA 뉴클레오티드별 pLDDT."))
+    st.append(Spacer(1, 4))
+    st.append(figure_block(6, "fig6_monomer_vs_complex.png",
+                           "v1.1.0 단독 mini-RNAP(seed 269001) vs 복합체 A 사슬(seed 269002). (A) pTM, (B) 전장 평균 pLDDT(동일 관례), (C) 잔기별 pLDDT 프로파일, "
+                           "(D) ΔpLDDT(복합체 − 단독), (E) Cα RMSD 집합, (F) 촉매 잔기 Cα pLDDT."))
     st.append(Spacer(1, 2))
-    st.append(P("그림은 <code>figures/*.png</code>(300 dpi)와 <code>figures/*.pdf</code>로 제공; 수치는 <code>results/af3_5model_table.csv/.json</code>·<code>phase1_verification.json</code>에서 재현.", "note"))
+    st.append(P("그림은 <code>figures/*.png</code>(300 dpi)와 <code>figures/*.pdf</code>로 제공; 수치는 <code>results/af3_5model_table.csv/.json</code> · <code>af3_scrambled_table.csv</code> · <code>af3_5body_table.csv</code> · <code>af3_monomer_table.csv</code> · <code>phase1_verification.json</code>에서 재현.", "note"))
 
     # ================= Ⅳ. 한계 =================
     st.extend(h1("Ⅳ", "한계와 자기반증"))
     lim = [
         ["#", "한계 · 자기반증", "내용"],
-        ["1", "<b>음성 대조 없음</b>", "원문의 OpenDDE docking도 비특이적(음성 대조 3/9 dock). 이 감사는 비짝 ECF σ·스크램블/전하 역전 σ 대조를 AF3로 돌리지 않았다. 음성 대조 없이는 ipTM 0.74–0.75·염교 19–38개·PAE 최소 2.2 Å가 <b>이 짝에 특이적인지</b>를 가를 수 없다 — «AF3가 그럴듯한 정전기 계면을 만들 수 있다»는 뜻일 뿐."],
-        ["2", "<b>프로모터 DNA/RNA 복합체 없음</b>", "준비된 작업 <code>af3_miniRNAP_269_ECFsigma_promoterDNA_RNA.json</code>(seed 269003; σ + 50 bp duplex + 4-nt RNA CAUA)과 단독 작업(seed 269001)은 실행하지 않았다. GAAC-N16-GTGTC 프로모터 결합·전사 개시 위치를 시험한 것이 없다(TSS는 σ70 관례 예측)."],
+        ["1", "<b>음성 대조는 셔플 서열이지 접힌 비짝 ECF σ가 아님</b>", "v1.1.0의 서열 셔플 σ(조성 동일·펼침; seed 269009)는 계면을 없앴다(ipTM 0.21–0.23; B→A PAE 최소 17.50–18.50 Å; contact probability 0.18 vs 0.91). 이로써 ‘조성/전하 무작위 들러붙기’는 기각되나, 셔플 σ가 무질서(pLDDT 28.2–29.6)하므로 <b>접힌 비짝 ECF σ</b>(같은 게놈의 다른 σ 128개 중 하나)와 전하 역전 접힌 σ 대조를 대신하지 못한다 — 둘 다 미실행. 원시 접촉 수는 오판을 낳는다: 셔플 사슬도 127–199 잔기 쌍, 염교 30–47, NADFDGD 루프 2.26–2.96 Å를 낸다(진짜 σ: 117–154 쌍, 19–38 염교, 2.76–3.40 Å). <b>ipTM 0.74–0.75·염교 19–38·PAE 최소 2.2 Å은 조성-의존 정전기 계면의 가능성을 보일 뿐, 접힌 σ 특이성을 단독으로 증명하지 않는다.</b>"],
+        ["2", "<b>5체 DNA/RNA 모델은 실패한 정적 시도</b>", "<code>miniRNAP269_sigma_DNA_RNA4</code>(seed 269003)는 RNA를 촉매 루프에 올렸으나(pair_iptm A–E 0.84–0.89; E→A PAE 최소 2.80–4.80 Å) loop→RNA 1.39–1.94 Å 겹침, DNA는 무질서(pLDDT 28.9–33.0)·σ–DNA 계면 없음(pair_iptm 0.07–0.10; PAE 최소 18.3–21.0 Å), 모든 핵산 접촉이 <2 Å. 단독 작업(269001)은 v1.1.0에서 실행했고 잘 접혀 있으나(pTM 0.92; Cα pLDDT 93.74–94.11; 복합체 A와 0.93–1.89 Å) 5체 한계는 그대로. GAAC-N16-GTGTC 프로모터 결합·전사 개시 위치를 시험한 것은 없다(RNA 3′ 끝은 σ70 관례 예측)."],
         ["3", "<b>습식 실험 없음</b>", "in vitro 전사 활성, σ 결합 친화도, 올리고머 상태 미검증. AF3는 구조 적합성 예측이며 결합·촉매 증거가 아니다."],
-        ["4", "<b>seed 1개 · 5모델</b>", "단일 seed(269002)의 5모델은 독립 생물학적·통계적 반복이 아니다. 모든 범위는 한 seed의 모델 간 산포다."],
+        ["4", "<b>seed 1개 · 작업당 5모델</b>", "단일 seed(269002·269003·269009·269001)의 5모델은 독립 생물학적·통계적 반복이 아니다. 모든 범위는 한 seed의 모델 간 산포다."],
         ["5", "<b>σ 사슬 저신뢰 · 템플릿 기반</b>", "σ 사슬 pTM 0.47–0.48, pLDDT 65.2–66.7; σ의 78–95 %가 ECF σ 템플릿(6IN7·1OR7·5WUQ·6JCY)에 정렬. σ C-말단 절반은 모델 간 재배향(RMSD 최대 14.4 Å), mini-RNAP에 대한 위치는 거의 구속되지 않는다(교차 PAE 중앙 ~16 Å)."],
         ["6", "<b>계면 신뢰도가 국소적</b>", "PAE 최소 2.2–2.3 Å는 σ-B49–A578 한 곳; 접촉 쌍 평균 PAE 14.4–16.8 Å; 최소 PAE &lt;8 Å인 σ 잔기 82–84개(σ 1–94). 코어 패치(53+38 잔기) 밖 계면 자세는 불확실."],
         ["7", "<b>촉매 루프의 이례적 접촉</b>", "σ F110 고리가 D714/D716 카복실기에 2.76–3.40 Å로 밀착(통상 van der Waals보다 가까움). AF3 모델에 Mg²⁺이 없다. 모델링 인공물일 수 있으며, two-metal-ion 활성부위 + 기질 모델 전에는 생물학으로 읽을 수 없다."],
@@ -757,48 +901,59 @@ def build_story():
         ["10", "<b>Phase 1 범위</b>", "모티프 특이성은 4개 게놈의 <i>주석된</i> ECF 크기 σ 132개와 250-nt 창만 사용 — 미주석 σ·비-시그니처 σ 계열은 놓칠 수 있다. carrier σ는 MAG scaffold 하나에서 온 것."],
         ["11", "<b>원문 대규모 통계 [미확인]</b>", "241종·257 homolog·199,923 reps; 161/167·207/212; 2,054/2,072; dN/dS; 접촉 순위; 53/53; IMG/VR 0/255; synteny P=0.022; 191/191; two natural fusions — 이 패키지에서 재현하지 않았다."],
         ["12", "<b>선행 감사 원장 범위</b>", "GitHub API·Zenodo API·Europe PMC·웹 검색·EvoMeter 스냅샷에서 0팀; X 미검색 [미확인]. 우선권 주장 아님."],
+        ["13", "<b>has_clash=0.0이 충돌 없음을 뜻하지 않음</b>", "5체 작업 5모델 모두 summary has_clash=0.0인데 사슬 간 중원자 쌍 <2.0 Å이 존재(A–E 1–8; B–C 1–9; B–D 5–23; A–C 최대 48; A–D 4–12; C–E 최대 19; 최소 중원자 0.52–1.94 Å). 셔플 대조에도 1–4쌍 <2.0 Å(최소 1.70–2.00 Å)이 있고, 진짜 v1.0.0 복합체는 최소 중원자 2.00–2.35 Å다. AF3 플래그를 단독 clasp 필터로 쓰면 안 된다."],
+        ["14", "<b>5체·셔플 범위는 단일 seed 산포</b>", "seed 269003(5체)·269009(셔플) 각 5모델은 독립 반복이 아니다; 5체 ipTM은 모델 간 0.47–0.68로 넓다."],
+        ["15", "<b>셔플 σ는 σ 템플릿을 안 씀</b>", "탬플릿 hit이 무관한 fold(5OYH/6SIR/6AOA 뉴클레오티드 사이클레이스, 2QIO 에노일-ACP 환원효소)이고, 진짜 σ는 ECF σ 구조에 78–95 % 템플릿됨 — 비교에 fold와 템플릿이 섞여 있다."],
+        ["16", "<b>단독 작업 한계</b>", "단일 사슬이라 AF3는 ipTM=null, pTM(0.92)만 보고; 복합체와 같은 RNAP β 템플릿(6WVJ, 7MKN)을 쓰며; 단독 pTM은 σ 결합을 말하지 않는다. 작업 간 pLDDT 비교는 같은 관례(Cα끼리·all-atom끼리)로 해야 한다 — 섞으면 차이가 ~0.7 pLDDT 단위 이동한다."],
     ]
-    st.append(table_block(12, "한계 · 자기반증 표", make_table(lim, [18, 92, 393], font_size=6.4, leading=8.7)))
+    st.append(table_block(12, "한계 · 자기반증 표", make_table(lim, [18, 92, 393], font_size=6.2, leading=8.4)))
 
     # ================= Ⅴ. 결론 =================
-    st.extend(h1("Ⅴ", "결론과 다음 단계 (v1.1.0 대상)"))
+    st.extend(h1("Ⅴ", "결론과 다음 단계 (v1.2.0 대상)"))
     st.append(P(
         "#269의 독립 검증 가능한 핵심은 살아남는다: 5/5 좌석에서 ECF σ가 β/β′-융합 mini-RNAP 바로 위 같은 가닥(1–4 bp 겹침 또는 1-nt 간격)에 있고, GAAC-N16-GTGTC 모티프는 짝 σ 5/5에 있으며 다른 ECF 크기 σ <b>128개 중 0개</b>, 12개 촉매 잔기와 <code>NADFDGD</code> 루프가 온전하고, AlphaFold DB fold는 <i>E. coli</i> RNAP와 자체 TM 0.929(gap 민감)다. "
         "원문 Data 목록에서 빠진 carrier의 짝 σ는 이 감사에서 GenBank <code>MFKF01000180.1</code>을 통해 <b>OGG51547.1</b>(199 aa)로 복구했다.", "body"))
     st.append(P(
         "새 AF3 복합체(seed 269002, 5모델)는 <b>중간 신뢰도·국소적</b> 계면이다: ipTM 0.74–0.75와 σ-B49–A578의 PAE 최소 2.2–2.3 Å, 염교가 주도하는 5/5 코어 53+38 잔기(80 잔기 쌍), 보존된 R278 등가 R565–σ D47 염교, 그리고 <code>NADFDGD</code> 루프 가장자리에 닿는 σ 표면(D716 2.76–5.60 Å; 루프 SASA 가림 ≤3.2 %) — "
-        "그러나 σ 사슬 pTM 0.47–0.48, pLDDT 65–67, 템플릿 기반 σ folding, 교차 PAE 중앙 ~16 Å, 이례적 F110–카복실산 접촉, 그리고 <b>음성 대조·DNA/RNA 복합체·습식 실험이 없다</b>. "
+        "그러나 σ 사슬 pTM 0.47–0.48, pLDDT 65–67, 템플릿 기반 σ folding, 교차 PAE 중앙 ~16 Å, 이례적 F110–카복실산 접촉, 그리고 <b>v1.0.0에는 음성 대조·DNA/RNA 복합체·습식 실험이 없었다</b>. "
         "이것은 검증할 가설이지, mini-RNAP이 이 σ를 인식하거나 RNA를 합성한다는 증명이 아니다.", "body"))
+    st.append(P(
+        "<b>v1.1.0 대조 결과.</b> 서열 셔플 σ 대조(조성 동일, 펼침; seed 269009)는 계면을 없앤다(ipTM <b>0.21–0.23</b>, B→A PAE 최소 <b>17.50–18.50 Å</b>, contact probability 0.18 vs 0.91; σ pLDDT 28.2–29.6) — 동시에 127–199 잔기 쌍·30–47 염교·NADFDGD 루프 2.26–2.96 Å을 내어, 단순 접촉 수가 증거가 될 수 없음을 보여 준다. 5체 홀로효소 시도(+50 bp promoter duplex, CAUA RNA; seed 269003)는 RNA를 촉매 루프에 올렸으나(pair_iptm A–E <b>0.84–0.89</b>; E→A PAE 최소 <b>2.80–4.80 Å</b>) <b>1.39–1.94 Å</b> 겹침, promoter DNA 도킹 실패(DNA pLDDT <b>28.9–33.0</b>; σ–DNA pair_iptm <b>0.07–0.10</b>; PAE 최소 <b>18.3–21.0 Å</b>), σ 계면 약화(pair_iptm A–B 0.31–0.71). 단독 mini-RNAP(seed 269001)은 잘 접혀 있고(pTM 0.92; Cα pLDDT 93.74–94.11; all-atom 90.52–90.93; 루프 all-atom 90.45–91.40; R565 78.88–79.20), fold가 복합체 A 사슬과 Cα RMSD 0.93–1.89 Å로 일치하며, 진짜 σ 결합 시 평균 pLDDT가 Cα 1.9–2.5 / all-atom 2.6–3.3, 셔플 σ 시 3.9–4.6 / 4.6–5.4 낮아진다. "
+        "여전히 <b>접힌 비짝 ECF σ 대조·유효한 DNA/RNA 복합체·습식 데이터가 없다</b>.", "body"))
     t_next = [
-        ["우선순위", "v1.1.0 보강 항목", "왜"],
-        ["1", "음성 대조 σ: 같은 게놈의 비짝 ECF σ, 전하 역전/스크램블 σ, 사슬 순서 반전 — 계면(ipTM·염교 수·R565–D47 패치)이 살아남는가?", "음성 대조 없이는 결합 특이성 주장 불가"],
-        ["2", "단독 작업(seed 269001) — σ 유무에 따른 fold 비교", "σ가 mini-RNAP fold를 바꾸는지"],
-        ["3", "프로모터 DNA/RNA 복합체(seed 269003) — σ가 GAAC-N16-GTGTC 모티프를 인식하는가? RNA 3′ 끝 위치는?", "원문 후속 F1/F2; 전사 기능 가설"],
+        ["우선순위", "v1.2.0 보강 항목", "왜"],
+        ["1", "접힌 비짝 ECF σ 대조: 같은 게놈의 다른 ECF σ(128개 중 하나), 전하 역전 접힌 σ — 계면(ipTM·염교 수·R565–D47 패치)이 살아남는가?", "셔플 σ는 펼쳐져 fold-의존 특이성을 시험하지 못함"],
+        ["2", "템플릿 제거/서열-단독 재실행(단독·복합체) — 단독은 σ 없이 fold가 유지되나 RNAP β 템플릿(6WVJ, 7MKN)을 씀", "템플릿 기반 fold의 재현성 분리"],
+        ["3", "물리적으로 타당한 promoter DNA/RNA 모델: 템플릿 기반 핵산 배치, Mg²⁺+기질 유사체, 충돌 없는 듀플렉스", "v1.1.0 5체는 RNA 겹침·DNA 무질서"],
         ["4", "Mg²⁺ + 기질/유사체로 NADFDGD 자리 재모델링; F110–D716 접촉이 풀리는지", "촉매 부위 기하의 물리적 타당성"],
         ["5", "검증된 계면 예측기(ipSAE 등)·contact probability 보정", "계면 신뢰도의 독립 척도"],
         ["6", "습식: co-expression/pull-down, 프로모터 duplex in vitro 전사, primer extension/MS", "기능의 유일한 직접 시험"],
     ]
-    st.append(table_block(13, "v1.1.0 보강 우선순위", make_table(t_next, [40, 280, 183], font_size=6.5, leading=8.8)))
+    st.append(table_block(13, "v1.2.0 보강 우선순위", make_table(t_next, [40, 280, 183], font_size=6.5, leading=8.8)))
 
     # ================= Ⅵ. 재현 =================
     st.extend(h1("Ⅵ", "재현 · 파일"))
     st.append(P(
         "<b>재현 명령</b> (cwd = <code>publish/minirnap269-sigma-audit</code>):<br/>"
         "<font name='NotoSansKR' size='7.2'>python3 scripts/00_verify_phase1_audit.py → scripts/01_analyze_af3_5models.py → scripts/02_make_fig1_af3_confidence_pae.py → "
-        "scripts/03_make_fig2_interface_contacts.py → scripts/04_make_fig3_locus_motif.py → scripts/05_build_ko_pdf.py</font><br/>"
+        "scripts/03_make_fig2_interface_contacts.py → scripts/04_make_fig3_locus_motif.py → scripts/06_analyze_af3_v11_scrambled_5body.py → "
+        "scripts/07_make_fig4_v11.py → scripts/08_analyze_af3_v11_monomer.py → scripts/09_make_fig6_monomer.py → scripts/05_build_ko_pdf.py</font><br/>"
         "요구: Python 3.12, numpy, pandas, matplotlib, biopython, reportlab, pymupdf(선택). AF3 원시 출력은 Output Terms에 따라 재배포하지 않으며, 스크립트는 "
-        "<code>--af3-root ../../../research/minirnap-269/af3_miniRNAP_sigma</code>를 기본값으로 읽는다.", "body"))
+        "<code>--af3-root</code>·<code>--scrambled-root</code>·<code>--fivebody-root</code>·<code>--monomer-root</code>로 4개 AF3 폴더(기본값 <code>../../../research/minirnap-269/af3_*</code>)를 읽는다.", "body"))
     t_files = [
         ["경로", "내용"],
-        ["<code>MANUSCRIPT.md</code> · <code>MANUSCRIPT_KO.pdf</code>", "영문 원고 · 국문 PDF(ReportLab; 표지·문서정보표·버전이력·머리글/꼬리글에 업데이트 표기, 그림 1–3)"],
+        ["<code>MANUSCRIPT.md</code> · <code>MANUSCRIPT_KO.pdf</code>", "영문 원고 · 국문 PDF(ReportLab; 표지·문서정보표·버전이력·머리글/꼬리글에 업데이트 표기, 그림 1–6)"],
         ["<code>README.md</code> · <code>CITATION.cff</code> · <code>NOTICE.md</code>", "패키지 개요·재현 · 인용 메타데이터 · 출처·AI 협업·AF3 약관·주장하지 않는 것"],
         ["<code>LICENSE</code> · <code>LICENSE-DATA</code> · <code>terms_of_use.md</code>", "MIT(코드) · CC BY 4.0(문서·표·그림) · AlphaFold Server Output Terms of Use 원문 사본"],
-        ["<code>inputs/</code>", "AF3 작업 JSON 3종(monomer 269001 · complex 269002[실행] · promoterDNA_RNA 269003), 검증 FASTA, 서열 메타데이터, README"],
+        ["<code>inputs/</code>", "AF3 작업 JSON 4종(모두 실행: complex 269002 · scrambled 269009 · promoterDNA_RNA 269003 · monomer 269001), 검증 FASTA, 서열 메타데이터, README"],
         ["<code>scripts/00–05</code>", "Phase 1 재검증 · AF3 5모델 분석 · 그림 1–3 · 국문 PDF 빌더"],
-        ["<code>results/af3_5model_table.csv/.json</code>", "모델별 69열 지표 + 접촉 잔기·잔기 쌍 행렬·촉매 기하·RMSD·템플릿"],
-        ["<code>results/af3_summary.json</code> · <code>template_hits.json</code> · <code>verified_numbers.json</code>", "범위·코어·RMSD 요약 · 템플릿 hit 목록 · 헤드라인 수치와 표 SHA-256"],
+        ["<code>scripts/06 · 07</code>", "v1.1.0 셔플 σ·5체 분석 → <code>af3_scrambled_*</code>, <code>af3_5body_*</code>, <code>v11_verified_numbers.json</code> · 그림 4·5"],
+        ["<code>scripts/08 · 09</code>", "v1.1.0 단독 분석 → <code>af3_monomer_*</code>, <code>v11_monomer_verified.json</code> · 그림 6"],
+        ["<code>results/af3_5model_table.csv/.json</code>", "v1.0.0 모델별 69열 지표 + 접촉 잔기·잔기 쌍 행렬·촉매 기하·RMSD·템플릿"],
+        ["<code>results/af3_scrambled_* · af3_5body_* · af3_monomer_*</code>", "v1.1.0 세 작업의 모델별 표·요약(핵심 수치·검사·SHA-256)"],
+        ["<code>results/af3_summary.json</code> · <code>template_hits.json</code> · <code>verified_numbers.json</code> · <code>v11_verified_numbers.json</code> · <code>v11_monomer_verified.json</code>", "범위·코어·RMSD 요약 · 템플릿 hit 목록 · 헤드라인 수치와 표 SHA-256"],
         ["<code>results/phase1_verification.json</code>", "Phase 1 재계산 결과(carrier·synteny·특이성·활성부위·TM·이동성·원장·체크 요약)"],
-        ["<code>figures/</code>", "fig1·fig2·fig3 (300 dpi PNG + PDF)"],
+        ["<code>figures/</code>", "fig1–fig6 (300 dpi PNG + PDF)"],
     ]
     st.append(table_block(14, "패키지 파일", make_table(t_files, [150, 353], font_size=6.5, leading=8.7)))
 
@@ -836,6 +991,39 @@ def build_story():
         "교차 PAE 분포(A→B) &lt;5 Å 1.71/1.62/1.57/1.61/1.35 %, &lt;10 Å 25.7/24.9/24.0/24.0/23.4 %, 중앙값 15.9/16.7/16.7/17.1/17.0 Å. "
         "비결합 AFDB 710–716 SASA 637.9 Å² (D712 43.3, D714 38.9, D716 42.3 측쇄).", "note"))
 
+    # ---- 부록 A2: v1.1.0 모델별 표
+    st.extend(h2("부록 A2 — v1.1.0 세 작업 모델별 표 (선택 열; 전체 열은 results/*.csv)"))
+    t_a2 = [
+        ["셔플 σ m", "ipTM", "pTM", "사슬 pTM A/B", "PAE B→A", "PAE A→B", "계면 PAE", "σ pLDDT Cα/atom", "접촉 A/B", "쌍", "염교", "극성", "최소 중원", "루프→σ", "cp max"],
+        ["0", "0.23", "0.78", "0.88/0.17", "17.50", "16.80", "25.58", "31.07/28.20", "98/65", "160", "47", "41", "1.87", "2.89", "0.18"],
+        ["1", "0.23", "0.78", "0.88/0.17", "18.40", "18.00", "25.09", "32.05/29.05", "108/73", "199", "43", "58", "1.70", "2.26", "0.18"],
+        ["2", "0.23", "0.78", "0.88/0.18", "17.90", "17.10", "25.07", "32.26/29.18", "93/68", "164", "30", "24", "2.00", "2.70", "0.18"],
+        ["3", "0.22", "0.78", "0.88/0.18", "18.50", "19.20", "24.46", "32.68/29.59", "84/52", "127", "32", "25", "1.91", "2.96", "0.18"],
+        ["4", "0.21", "0.78", "0.88/0.17", "18.40", "19.50", "25.77", "31.59/28.58", "105/74", "194", "40", "56", "1.78", "2.47", "0.18"],
+    ]
+    st.append(table_block("A2a", "셔플 σ 대조 모델별 (results/af3_scrambled_table.csv)",
+                          make_table(t_a2, [34, 26, 26, 46, 34, 34, 34, 56, 36, 24, 24, 24, 32, 32, 26], font_size=5.8, leading=7.8)))
+    t_a3 = [
+        ["5체 m", "ipTM", "pTM", "사슬 pTM A/B/C/D/E", "pair_iptm A–E", "A–B", "B–C", "B–D", "raw PAE E→A", "B→C", "pLDDT C/D/E", "loop→RNA", "D716→RNA", "최소 A–E/BC/BD", "<2Å A–E/BC/BD"],
+        ["0", "0.68", "0.80", "0.92/0.44/0.18/0.18/0.03", "0.89", "0.67", "0.09", "0.09", "3.00", "19.10", "31.43/32.22/69.31", "1.66", "1.66", "0.73/0.70/0.93", "8/9/23"],
+        ["1", "0.67", "0.81", "0.92/0.45/0.19/0.18/0.03", "0.88", "0.71", "0.09", "0.09", "3.30", "21.00", "32.41/32.99/65.28", "1.84", "1.84", "0.75/1.54/1.54", "7/4/6"],
+        ["2", "0.59", "0.77", "0.90/0.43/0.17/0.17/0.02", "0.87", "0.31", "0.10", "0.10", "2.80", "18.30", "29.68/31.59/58.28", "1.94", "1.94", "1.94/1.54/0.90", "1/7/10"],
+        ["3", "0.55", "0.78", "0.90/0.41/0.17/0.16/0.02", "0.84", "0.53", "0.07", "0.07", "3.60", "20.20", "28.86/31.40/58.98", "1.39", "1.39", "0.93/1.93/0.52", "7/2/21"],
+        ["4", "0.47", "0.77", "0.89/0.43/0.18/0.17/0.02", "0.84", "0.44", "0.08", "0.09", "4.80", "18.90", "28.86/29.77/53.97", "1.57", "1.57", "1.50/0.99/0.57", "4/1/5"],
+    ]
+    st.append(table_block("A2b", "5체 홀로효소 시도 모델별 (results/af3_5body_table.csv)",
+                          make_table(t_a3, [22, 22, 22, 72, 32, 22, 22, 22, 32, 28, 66, 28, 28, 50, 40], font_size=5.4, leading=7.3)))
+    t_a4 = [
+        ["단독 m", "pTM", "has_clash", "Cα pLDDT", "all-atom pLDDT", "루프 710–716 all", "R565 all", "R565 Cα", "R677 Cα", "R936 Cα", "D712 Cα", "D714 Cα", "D716 Cα", "PAE 중앙", "PAE <5 Å"],
+        ["0", "0.92", "0.0", "94.11", "90.93", "90.87", "79.20", "93.47", "95.90", "85.30", "94.66", "93.55", "93.64", "4.40", "0.571"],
+        ["1", "0.92", "0.0", "94.01", "90.82", "91.40", "79.03", "93.37", "96.10", "84.70", "94.96", "93.85", "94.04", "4.50", "0.562"],
+        ["2", "0.92", "0.0", "94.06", "90.86", "91.01", "78.88", "93.17", "95.80", "85.30", "94.76", "93.45", "93.74", "4.50", "0.561"],
+        ["3", "0.92", "0.0", "93.74", "90.52", "90.45", "78.94", "93.17", "95.80", "83.20", "94.56", "92.85", "93.44", "4.60", "0.541"],
+        ["4", "0.92", "0.0", "93.81", "90.58", "90.51", "79.14", "93.37", "95.70", "84.30", "94.36", "93.15", "93.44", "4.60", "0.542"],
+    ]
+    st.append(table_block("A2c", "단독 mini-RNAP 모델별 (results/af3_monomer_table.csv)",
+                          make_table(t_a4, [30, 26, 32, 34, 42, 44, 34, 32, 32, 32, 32, 32, 32, 34, 32], font_size=5.7, leading=7.6)))
+
     # ================= 부록 B =================
     st.extend(h1("부록 B", "주장별 판정"))
     t_verdict = [
@@ -850,13 +1038,16 @@ def build_story():
         ["C3: flap·lobe 2·trigger loop 결손, bridge helix·DPBB 보존", "저장된 구조정렬 피복", "미피복 β 830–1057·β′ 807–1316; bridge helix·DPBB 피복", "<b>지지(방향)</b>"],
         ["C4: AFDB 모델 TM 0.94", "자체 multi-start TM vs 6ALH", "<b>0.929</b>(987쌍, 중앙 1.70 Å); gap −0.5 → 0.600", "<b>지지(근사·gap 민감)</b>"],
         ["C4: R275·E295 191/191 부재, R278 보통 보존", "서열 직접 확인 + homolog 7개", "R275→A562, E295→A582, R278→R565; 7개 스캔 방향 일치", "<b>지지 (n=7)</b>"],
-        ["C4: OpenDDE docking 비특이적", "재실행 안 함; AF3 음성 대조 없음", "—", "<b>[미확인]</b> / 열림"],
+        ["C4: OpenDDE docking 비특이적", "재실행 안 함; v1.1.0 셔플 σ AF3 대조는 계면 소멸(ipTM 0.21–0.23); 접힌 비짝 ECF σ 대조 미실행", "—", "<b>[미확인]</b> / 열림"],
         ["C5: 53/53 통상 subunit 공존", "게놈 4종 주석", "β·β′·α 4/4, ω 3/4", "<b>부분 지지 (n=4)</b>"],
         ["C5: 20 kb 내 mobility 없음", "게놈 4종 ±20 kb", "0/4", "<b>지지 (n=4)</b>"],
         ["C5: IMG/VR 0/255·synteny P=0.022", "재계산 안 함", "—", "<b>[미확인]</b>"],
-        ["원문 한계: pairing은 anti-sigma-like일 수도", "fold·계면·음성 대조", "mini-RNAP은 1,000-aa RNAP fold; AF3 계면은 중간·국소적이고 음성 대조 없음", "<b>열림</b>"],
+        ["원문 한계: pairing은 anti-sigma-like일 수도", "fold·계면·음성 대조", "mini-RNAP은 1,000-aa RNAP fold; AF3 계면은 중간·국소적; 셔플 σ 대조는 계면 소멸, 접힌 비짝 σ 대조 미실행", "<b>열림</b>"],
         ["N1: Data 목록에 carrier σ 없음", "MFKF01000180.1 재파싱", "<b>OGG51547.1</b>(A3F84_11335, 199 aa) 복구", "<b>이 감사</b>"],
         ["N2: AF3 복합체 모델", "1잡·5모델, seed 269002", "ipTM 0.74–0.75, PAE min 2.2–2.3 Å, 코어 53+38·80쌍, 루프 가장자리, SASA 가림 ≤3.2 %", "<b>이 감사</b>"],
+        ["N3: 셔플 σ 음성 대조 (v1.1.0)", "5모델, seed 269009", "ipTM 0.21–0.23, PAE min 17.50–18.50 Å, σ pLDDT 28.2–29.6, contact prob 0.18; 그런데 127–199 쌍·30–47 염교", "<b>이 감사</b>"],
+        ["N4: 5체 홀로효소 시도 (v1.1.0)", "5모델, seed 269003", "pair_iptm A–E 0.84–0.89, E→A 2.80–4.80 Å, loop→RNA 1.39–1.94 Å; DNA pLDDT 28.9–33.0, σ–DNA 0.07–0.10, PAE 18.3–21.0 Å", "<b>이 감사</b>"],
+        ["N5: 단독 mini-RNAP (v1.1.0)", "5모델, seed 269001", "pTM 0.92, Cα pLDDT 93.74–94.11, all-atom 90.52–90.93; 복합체 A와 RMSD 0.93–1.89 Å", "<b>이 감사</b>"],
     ]
     st.append(table_block("B1", "주장별 판정 요약", make_table(t_verdict, [112, 100, 212, 79], font_size=6.5, leading=8.8)))
 
@@ -872,12 +1063,17 @@ def build_story():
         ["NADFDGD", "β′ 촉매 루프 710–716(모델 번호). D712·D714·D716이 Mg²⁺ 결합 촉매 Asp. *E. coli* β′ 460–466."],
         ["활성부위 12잔기", "β′ R677·N710·D712·D714·D716·R936 + β E287·D288·K309·K317·R350·H425. 모델 서열에서 12/12 동일."],
         ["R278 등가 R565", "σ-facing coiled-coil 잔기. R275→A562(부재), R278→R565(보존), E295→A582(부재). AF3에서 R565–σ D47 염교 3.09–3.29 Å."],
+        ["셔플 σ 음성 대조 (v1.1.0)", "OGG51547.1 서열을 M1 고정으로 섞은 σ(199 aa; 조성 100 % 동일, 동일성 7.0 %; seed 269009). 펼쳐진 무질서 사슬(pLDDT 28.2–29.6) — 접힌 비짝 ECF σ 대조가 아니다."],
+        ["5체 홀로효소 시도 (v1.1.0)", "mini-RNAP + σ + 50 bp promoter dsDNA(C/D) + CAUA RNA(E), 1,304 잔기; seed 269003. RNA는 촉매 루프에 1.39–1.94 Å로 겹치고 DNA는 무질서·미도킹 — 정적 AF3 모델은 물리적으로 타당하지 않다."],
+        ["단독 mini-RNAP (v1.1.0)", "σ 없이 mini-RNAP 사슬 A만(1,001 aa; seed 269001). pTM 0.92, Cα pLDDT 93.74–94.11; 단일 사슬이라 ipTM=null."],
         ["AF3 / ipTM / pTM / PAE / pLDDT", "AlphaFold Server(AlphaFold 3); 계면 신뢰도 / 전체 신뢰도 / 예측 정렬 오차(Å) / 잔기 신뢰도(Cα). 고신뢰 ipTM>0.8, pLDDT>70."],
+        ["all-atom 평균 pLDDT", "mmCIF B_iso_or_equiv의 중원자 전체 평균(=full_data.atom_plddts 사슬별 평균). 단백질 사슬은 Cα 평균도 별도 보고; 단독→복합체→셔플 복합체 비교는 같은 관례로만 한다."],
         ["교차 PAE 최소", "PAE 행렬의 두 방향(A→B, B→A) 최솟값. 이 작업: B→A 2.20–2.30 Å(σ-B49–A578, 5/5), A→B 2.50–2.70 Å."],
         ["접촉 잔기", "다른 사슬의 어느 중원자와도 ≤4.5 Å인 잔기. 5/5 코어 A 53 · B 38, 잔기 쌍 80."],
         ["염교 · 극성 접촉 · 골격 H-bond", "반대 전하 측쇄기 ≤4.0 Å · 측쇄 N/O ≤3.5 Å · 골격 N/O ≤3.5 Å. 모델별 19–38 · 30–38 · 1–3."],
         ["SASA (Shrake–Rupley)", "용매 접근 표면적. 710–716 루프 617.4–631.0 Å² vs 비결합 AFDB 637.9 Å² → 가림 ≤3.2 %."],
-        ["Kabsch RMSD", "SVD 최적 강체 중첩(반사 제외) 후 Cα RMSD. 사슬 A 0.33–0.48 Å, 사슬 B 1.89–14.44 Å, 코어 계면 A 0.24–0.38 Å."],
+        ["has_clash · 심각한 겹침", "AF3 summary의 has_clash 플래그는 5체 작업에서 0.0인데도 사슬 간 중원자 쌍 <2.0 Å이 있다(최소 0.52–1.94 Å). 별도 계산한 ‘심각한 겹침’ 수(=중원자 쌍 <2.0 Å)를 함께 보고한다."],
+        ["Kabsch RMSD", "SVD 최적 강체 중첩(반사 제외) 후 Cα RMSD. 사슬 A 0.33–0.48 Å, 사슬 B 1.89–14.44 Å, 코어 계면 A 0.24–0.38 Å; 단독↔복합체 A 0.93–1.89 Å."],
         ["[미확인] 표기", "원문의 대규모 통계처럼 이 패키지에서 재계산·확인하지 못한 것. [지지]·[확인]은 직접 재계산한 것."],
     ]
     st.append(make_table(gloss, [90, 413], font_size=6.5, leading=8.8))
@@ -885,8 +1081,9 @@ def build_story():
     st.append(Spacer(1, 6))
     st.append(P(
         f"<b>문서 최종 업데이트: {UPDATE_TS}.</b> 본 보고서의 모든 수치는 2026-12-27(KST) 공개 데이터(GenBank MFKF01000180.1, NCBI Datasets 게놈 4종, AlphaFold DB AF-A0A1F6CQV8-F1 v6, PDB 6ALH, UniProt/UniParc)와 "
-        "AlphaFold Server 실측 1건(작업 miniRNAP269_sigma, seed 269002, 5모델)에 한정된다. 습식 실험 검증 전 단계의 계산 프리프린트(로컬 패키지, 미투고 · DOI 미할당)이며, "
-        "모든 수치는 <code>scripts/00_verify_phase1_audit.py</code>·<code>scripts/01_analyze_af3_5models.py</code>로 재계산 가능하다. AF3 Server 출력은 AlphaFold Server Output Terms of Use 적용을 받는다. 의료·임상 조언이 아니다.", "note"))
+        "AlphaFold Server 실측 4건(복합체 miniRNAP269_sigma seed 269002 · 셔플 σ miniRNAP269_sigma_scrambled seed 269009 · 5체 miniRNAP269_sigma_DNA_RNA4 seed 269003 · 단독 miniRNAP_269_A0A1F6CQV8_monomer seed 269001; 각 5모델, 총 20모델)에 한정된다. "
+        "v1.0.0은 공개 프리프린트(Zenodo DOI 10.5281/zenodo.25677122; Concept 10.5281/zenodo.25677121)이고, 이 v1.1.0은 로컬 빌드 pending release(새 DOI 없음)다. "
+        "모든 수치는 <code>scripts/00_verify_phase1_audit.py</code>·<code>01_analyze_af3_5models.py</code>·<code>06_analyze_af3_v11_scrambled_5body.py</code>·<code>08_analyze_af3_v11_monomer.py</code>로 재계산 가능하다. AF3 Server 출력은 AlphaFold Server Output Terms of Use 적용을 받는다. 의료·임상 조언이 아니다.", "note"))
 
     return st
 

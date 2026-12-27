@@ -1,0 +1,82 @@
+{
+ "version": "1.1.0-local",
+ "job_request_check": {
+  "seed_match": true,
+  "name_match": true,
+  "sequences_match": true,
+  "chain_length": 1001,
+  "n_chains": 1,
+  "input_file": "inputs/af3_miniRNAP_269_monomer.json"
+ },
+ "headline": {
+  "ptm": [
+   0.92,
+   0.92
+  ],
+  "has_clash_all_zero": true,
+  "plddt_ca_mean": [
+   93.74,
+   94.11
+  ],
+  "plddt_atom_mean": [
+   90.52,
+   90.93
+  ],
+  "plddt_loop710_716_atom_mean": [
+   90.45,
+   91.4
+  ],
+  "plddt_R565_atom_mean": [
+   78.88,
+   79.2
+  ],
+  "self_rmsd": 0.345,
+  "self_rmsd_max": 1.004,
+  "cross_job_rmsd": {
+   "min": 0.927,
+   "max": 1.894,
+   "mean": 1.296
+  },
+  "plddt_comparison": {
+   "monomer_ca_mean": [
+    93.74,
+    94.11
+   ],
+   "monomer_atom_mean": [
+    90.52,
+    90.93
+   ],
+   "complex_chainA_ca_mean": [
+    91.57,
+    91.84
+   ],
+   "complex_chainA_atom_mean": [
+    87.61,
+    87.92
+   ],
+   "scrambled_chainA_ca_mean": [
+    89.51,
+    89.89
+   ],
+   "scrambled_chainA_atom_mean": [
+    85.56,
+    85.97
+   ],
+   "delta_monomer_minus_complex_ca_mean": 1.9,
+   "delta_monomer_minus_complex_atom_mean": 2.6,
+   "delta_monomer_minus_scrambled_ca_mean": 3.85,
+   "delta_monomer_minus_scrambled_atom_mean": 4.55
+  },
+  "template_pdbs": [
+   "6wvj",
+   "6wvj",
+   "7mkn",
+   "7mkn"
+  ]
+ },
+ "sha256": {
+  "af3_monomer_table.csv": "fceb51d4470b2ce572e0b8690ef27d59c3afea5a121a5c2dbd24ba20288dddff",
+  "af3_monomer_table.json": "1d38c8d80c2e957cb5be64a2fad1b38cfd8952dd4816298cebfc98e22ab3fa5d",
+  "af3_monomer_summary.json": "6919534abc48fc207d6b0f0b26f794a701c2cd65330b2b4286097c32b8cab4a2"
+ }
+}

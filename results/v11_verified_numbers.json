@@ -1,0 +1,459 @@
+{
+ "version": "1.1.0-local",
+ "job_request_checks": {
+  "scrambled": {
+   "seed_match": true,
+   "name_match": true,
+   "sequences_match": true,
+   "chain_lengths": [
+    1001,
+    199
+   ],
+   "total_residues": 1200,
+   "input_file": "inputs/af3_miniRNAP_269_ECFsigma_scrambled.json",
+   "chains": [
+    "proteinChain",
+    "proteinChain"
+   ]
+  },
+  "fivebody": {
+   "seed_match": true,
+   "name_match": true,
+   "sequences_match": true,
+   "chain_lengths": [
+    1001,
+    199,
+    50,
+    50,
+    4
+   ],
+   "total_residues": 1304,
+   "input_file": "inputs/af3_miniRNAP_269_ECFsigma_promoterDNA_RNA.json",
+   "chains": [
+    "proteinChain",
+    "proteinChain",
+    "dnaSequence",
+    "dnaSequence",
+    "rnaSequence"
+   ]
+  }
+ },
+ "sequence_checks": {
+  "scrambled_sigma_length": 199,
+  "real_sigma_length": 199,
+  "scrambled_vs_real_composition_identical": true,
+  "scrambled_vs_real_sequence_identity": 0.0704,
+  "scrambled_sigma_first_residue": "M",
+  "real_sigma_first_residue": "M",
+  "scrambled_A_equals_real_miniRNAP": true,
+  "fivebody_A_equals_real_miniRNAP": true,
+  "fivebody_B_equals_real_sigma": true,
+  "fivebody_DNA_C": "AGAAAAAAATGAACCTTTGTCTCTCCGCCGGTGTCCTGGGGCATAGAGGG",
+  "fivebody_DNA_D": "CCCTCTATGCCCCAGGACACCGGCGGAGAGACAAAGGTTCATTTTTTTCT",
+  "fivebody_RNA_E": "CAUA",
+  "fivebody_DNA_motif_position_C": "11-35 (GAAC + 16 nt + GTGTC)"
+ },
+ "real_complex": {
+  "iptm": [
+   0.74,
+   0.75
+  ],
+  "ptm": [
+   0.84,
+   0.85
+  ],
+  "pae_min_cross_B_to_A": [
+   2.2,
+   2.3
+  ],
+  "plddt_B_ca_mean": [
+   65.17,
+   66.7
+  ],
+  "chain_ptm_B": [
+   0.47,
+   0.48
+  ],
+  "n_contact_A": [
+   64,
+   89
+  ],
+  "n_contact_B": [
+   49,
+   66
+  ],
+  "n_residue_pairs": [
+   117,
+   154
+  ],
+  "n_salt_bridges": [
+   19,
+   38
+  ],
+  "contact_prob_max": [
+   0.91,
+   0.91
+  ],
+  "contact_prob_n_pairs_ge_0p5": [
+   50,
+   50
+  ],
+  "loop_to_sigma_min": [
+   2.76,
+   3.4
+  ],
+  "loop_to_sigma_min_per_model": [
+   3.4,
+   3.22,
+   3.25,
+   2.76,
+   2.88
+  ],
+  "plddt_B_atom_mean": [
+   60.84,
+   62.31
+  ],
+  "plddt_A_atom_mean": [
+   87.61,
+   87.92
+  ],
+  "plddt_B_atom_mean_per_model": [
+   61.85,
+   61.81,
+   62.31,
+   61.46,
+   60.84
+  ],
+  "plddt_A_atom_mean_per_model": [
+   87.92,
+   87.7,
+   87.79,
+   87.61,
+   87.69
+  ]
+ },
+ "scrambled_sigma": {
+  "iptm": [
+   0.21,
+   0.23
+  ],
+  "ptm": [
+   0.78,
+   0.78
+  ],
+  "chain_ptm_B": [
+   0.17,
+   0.18
+  ],
+  "pae_min_cross_B_to_A": [
+   17.5,
+   18.5
+  ],
+  "pae_min_cross_A_to_B": [
+   16.8,
+   19.5
+  ],
+  "plddt_B_atom_mean": [
+   28.2,
+   29.59
+  ],
+  "plddt_B_ca_mean": [
+   31.07,
+   32.68
+  ],
+  "plddt_B_frac_ge70": [
+   0.0,
+   0.0
+  ],
+  "contact_prob_max": [
+   0.18,
+   0.18
+  ],
+  "contact_prob_n_pairs_ge_0p5": [
+   0,
+   0
+  ],
+  "n_contact_A": [
+   84,
+   108
+  ],
+  "n_contact_B": [
+   52,
+   74
+  ],
+  "n_residue_pairs": [
+   127,
+   199
+  ],
+  "n_salt_bridges": [
+   30,
+   47
+  ],
+  "r565_in_contact_models": [
+   0
+  ],
+  "r565_contact_count": 1,
+  "cat_loop_to_sigma_min": [
+   2.26,
+   2.96
+  ],
+  "cat_sasa_total_710_716": [
+   623.4,
+   636.0
+  ],
+  "min_heavy_atom_A_B": [
+   1.7,
+   2.0
+  ],
+  "min_backbone_A_B": [
+   2.52,
+   3.33
+  ],
+  "n_heavy_pairs_lt_2p0": [
+   1,
+   4
+  ],
+  "core_A_5of5_count": 31,
+  "core_B_5of5_count": 15,
+  "has_clash_all_zero": true,
+  "template_chain_B_pdbs": [
+   "5oyh",
+   "6sir",
+   "6aoa",
+   "2qio"
+  ]
+ },
+ "fivebody": {
+  "iptm": [
+   0.47,
+   0.68
+  ],
+  "ptm": [
+   0.77,
+   0.81
+  ],
+  "pair_iptm_AB": [
+   0.31,
+   0.71
+  ],
+  "pair_iptm_AE": [
+   0.84,
+   0.89
+  ],
+  "pair_iptm_BC": [
+   0.07,
+   0.1
+  ],
+  "pair_iptm_BD": [
+   0.07,
+   0.1
+  ],
+  "pair_iptm_CD": [
+   0.24,
+   0.26
+  ],
+  "summary_pae_min_EA": [
+   2.81,
+   4.76
+  ],
+  "raw_pae_min_EA": [
+   2.8,
+   4.8
+  ],
+  "summary_pae_min_AE": [
+   2.4,
+   3.82
+  ],
+  "raw_pae_min_AE": [
+   2.4,
+   3.8
+  ],
+  "raw_pae_min_AB": [
+   3.6,
+   8.7
+  ],
+  "raw_pae_min_BA": [
+   2.6,
+   9.1
+  ],
+  "raw_pae_min_BC": [
+   18.3,
+   21.0
+  ],
+  "raw_pae_min_BD": [
+   18.4,
+   20.8
+  ],
+  "plddt_C_atom_mean": [
+   28.86,
+   32.41
+  ],
+  "plddt_D_atom_mean": [
+   29.77,
+   32.99
+  ],
+  "plddt_E_atom_mean": [
+   53.97,
+   69.31
+  ],
+  "plddt_B_ca_mean": [
+   64.57,
+   67.19
+  ],
+  "plddt_B_atom_mean": [
+   60.08,
+   62.6
+  ],
+  "plddt_A_ca_mean": [
+   92.72,
+   93.56
+  ],
+  "loop_to_E": [
+   1.39,
+   1.94
+  ],
+  "loop_to_C": [
+   7.44,
+   47.5
+  ],
+  "loop_to_D": [
+   8.8,
+   49.11
+  ],
+  "cat_D716_to_RNA": [
+   1.39,
+   1.94
+  ],
+  "cat_D714_to_RNA": [
+   1.91,
+   3.2
+  ],
+  "cat_D712_to_RNA": [
+   2.56,
+   3.91
+  ],
+  "cat_R677_to_RNA": [
+   1.21,
+   2.93
+  ],
+  "min_heavy_AB": [
+   1.25,
+   2.2
+  ],
+  "min_heavy_AE": [
+   0.73,
+   1.94
+  ],
+  "min_heavy_BC": [
+   0.7,
+   1.93
+  ],
+  "min_heavy_BD": [
+   0.52,
+   1.54
+  ],
+  "clash_lt2_AB": [
+   0,
+   2
+  ],
+  "clash_lt2_AE": [
+   1,
+   8
+  ],
+  "clash_lt2_BC": [
+   1,
+   9
+  ],
+  "clash_lt2_BD": [
+   5,
+   23
+  ],
+  "clash_lt2_AC": [
+   0,
+   48
+  ],
+  "clash_lt2_AD": [
+   4,
+   12
+  ],
+  "clash_lt2_CE": [
+   0,
+   19
+  ],
+  "clash_lt2_DE": [
+   0,
+   2
+  ],
+  "nres_contacts_AB": [
+   43,
+   89
+  ],
+  "nres_contacts_AE": [
+   19,
+   26
+  ],
+  "nres_contacts_BC": [
+   13,
+   35
+  ],
+  "nres_contacts_BD": [
+   13,
+   37
+  ],
+  "nres_contacts_AC": [
+   0,
+   34
+  ],
+  "nres_contacts_AD": [
+   5,
+   40
+  ],
+  "has_clash_all_zero": true,
+  "n_wc_basepairs_CD": [
+   52,
+   56
+  ],
+  "RNA_residues_contacting_A": "[1, 2, 3, 4]",
+  "A_residues_contacting_RNA_union": [
+   148,
+   161,
+   185,
+   187,
+   188,
+   189,
+   190,
+   193,
+   241,
+   242,
+   245,
+   309,
+   317,
+   425,
+   430,
+   677,
+   678,
+   679,
+   710,
+   712,
+   714,
+   715,
+   716,
+   717,
+   946
+  ],
+  "template_chain_B_pdbs": [
+   "6in7",
+   "1or7",
+   "5wuq",
+   "6jcy"
+  ]
+ },
+ "sha256": {
+  "af3_scrambled_table.csv": "deda9efa09ee676717faeb8114b26e01dd11a22afed1d8d976e1d7745d6c1569",
+  "af3_scrambled_table.json": "30138732ac24941365ebdd069062a6fc400530bb3dc1ae24b4e8e4013d1fd62c",
+  "af3_scrambled_summary.json": "466f120274a0a2903d8344dbdf480fbe0fa2a2b982630aa943412dbb0a3b5019",
+  "af3_5body_table.csv": "ad2a6b8591c4e1dd9fc3cf9504d63dd16795a59beddf142d1d579d94a1c96a92",
+  "af3_5body_table.json": "9b5f6a4bbb4602b68ac1dc49f8a510abcbf02423b39c0d5ecb7c42ca16a89376",
+  "af3_5body_summary.json": "14c55a3516c27bedf243bb64217d7c86da9dbf95624c8b5933ff400263290516"
+ }
+}
