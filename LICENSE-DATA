@@ -4,8 +4,8 @@ This licence applies to the manuscript (MANUSCRIPT.md, MANUSCRIPT_KO.pdf), the
 derived results (results/), the figures (figures/) and the AF3 input JSON files
 (inputs/) to the extent they are authored works of the author.
 
-Copyright (c) 2026 Gilboda (@gilboda1). Version 1.1.0 (local build pending release), 2026-12-27.
-업데이트: 2026-12-27 15:05 KST
+Copyright (c) 2026 Gilboda (@gilboda1). Version 1.1.0 (published, 2026-12-27).
+업데이트: 2026-12-27 15:52 KST
 
 You are free to:
   • Share — copy and redistribute the material in any medium or format
@@ -43,8 +43,10 @@ Suggested attribution:
   factor — five-locus synteny, promoter-motif specificity (4/4 vs 0/128),
   GenBank recovery of the paired σ OGG51547.1, a five-model AlphaFold Server
   complex, a scrambled-σ negative control, a five-body holoenzyme attempt and
-  a monomer fold (20 AF3 models, 4 jobs)." Version 1.1.0 — local build pending
-  release, 2026-12-27 (업데이트: 2026-12-27 15:05 KST).
-  v1.0.0 (published): GitHub Release v1.0.0; Zenodo v1.0.0 Version DOI
-  10.5281/zenodo.25677122 (Concept DOI 10.5281/zenodo.25677121; Zenodo
-  record 25677122); ORCID 0009-0007-7658-6561. v1.1.0 has no DOI yet.
+  a monomer fold (20 AF3 models, 4 jobs)." Version 1.1.0 (published),
+  2026-12-27 (업데이트: 2026-12-27 15:52 KST).
+  GitHub Release v1.1.0; Zenodo v1.1.0 Version DOI 10.5281/zenodo.25678426
+  (Concept DOI 10.5281/zenodo.25677121; Zenodo record 25678426);
+  ORCID 0009-0007-7658-6561. v1.0.0 (history): GitHub Release v1.0.0;
+  Zenodo v1.0.0 Version DOI 10.5281/zenodo.25677122 (Zenodo record
+  25677122).

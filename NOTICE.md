@@ -1,7 +1,7 @@
 # NOTICE — provenance, attribution, terms and scope
 
-**업데이트: 2026-12-27 15:05 KST** · **Version 1.1.0 — local build pending release** · Author: **Gilboda (@gilboda1), Ph.D.** · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
-**Status:** v1.0.0 published preprint — GitHub [jacobach5025-blip/minirnap269-sigma-audit](https://github.com/jacobach5025-blip/minirnap269-sigma-audit) (Release [`v1.0.0`](https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.0.0)) · Zenodo record [25677122](https://zenodo.org/records/25677122) (v1.0.0 Version DOI [10.5281/zenodo.25677122](https://doi.org/10.5281/zenodo.25677122); Concept DOI [10.5281/zenodo.25677121](https://doi.org/10.5281/zenodo.25677121); resource type Preprint) · **v1.1.0: local build pending release (no push, no new DOI yet)**
+**업데이트: 2026-12-27 15:52 KST** · **Version 1.1.0 — published (Release v1.1.0 · Zenodo record 25678426)** · Author: **Gilboda (@gilboda1), Ph.D.** · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
+**Status:** v1.1.0 published preprint — GitHub [jacobach5025-blip/minirnap269-sigma-audit](https://github.com/jacobach5025-blip/minirnap269-sigma-audit) (Release [`v1.1.0`](https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.1.0)) · Zenodo record [25678426](https://zenodo.org/records/25678426) (v1.1.0 Version DOI [10.5281/zenodo.25678426](https://doi.org/10.5281/zenodo.25678426); Concept DOI [10.5281/zenodo.25677121](https://doi.org/10.5281/zenodo.25677121); resource type Preprint) · **v1.0.0 (history):** GitHub Release [`v1.0.0`](https://github.com/jacobach5025-blip/minirnap269-sigma-audit/releases/tag/v1.0.0) · Zenodo record [25677122](https://zenodo.org/records/25677122) (v1.0.0 Version DOI [10.5281/zenodo.25677122](https://doi.org/10.5281/zenodo.25677122); Preprint)
 
 ## 1. What this package is
 
